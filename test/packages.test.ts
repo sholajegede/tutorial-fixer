@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectPackages, extractImports, hasInstallCommand, parsePackageJsonDeps, type PkgRef } from '../src/packages';
+import { collectPackages, extractImports, hasInstallCommand, packageImportsIn, parsePackageJsonDeps, type PkgRef } from '../src/packages';
 import type { CodeBlock, Lang } from '../src/extract';
 
 function block(lang: Lang, code: string): CodeBlock {
@@ -133,4 +133,27 @@ test('hasInstallCommand detects install commands and rejects other lines', () =>
   assert.equal(hasInstallCommand('yarn add react'), true);
   assert.equal(hasInstallCommand('npm run dev'), false);
   assert.equal(hasInstallCommand('npx create-next-app my-app'), false);
+});
+
+test('a bare install command does not swallow the following lines as packages', () => {
+  const m = names('shell', 'bun install\nbun run dev\nbun test');
+  assert.equal(m.size, 0);
+});
+
+test('install commands on separate lines are each parsed', () => {
+  const m = names('shell', 'npm install express\nnpm install -D jest');
+  assert.deepEqual([...m.keys()], ['express', 'jest']);
+});
+
+test('packageImportsIn reports which resolved packages a block imports', () => {
+  const code = [
+    "import express from 'express';",
+    "import { z } from 'zod';",
+    "import fs from 'fs';",
+    "import local from './helper';",
+    "import ghost from 'not-a-real-pkg';",
+  ].join('\n');
+  assert.deepEqual(packageImportsIn(code, ['express', 'zod']), ['express', 'zod']);
+  assert.deepEqual(packageImportsIn(code, ['express']), ['express']);
+  assert.deepEqual(packageImportsIn('const a = 1;', ['express']), []);
 });

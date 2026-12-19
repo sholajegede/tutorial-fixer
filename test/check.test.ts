@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { runCheck } from '../src/check';
+
+test('a block that parses but tests no npm package does not count as checked', async () => {
+  const md = [
+    'Some local code:',
+    '',
+    '```js',
+    'function add(a, b) { return a + b; }',
+    'console.log(add(1, 2));',
+    '```',
+  ].join('\n');
+  const prev = process.cwd();
+  const dir = mkdtempSync(join(tmpdir(), 'tf-check-'));
+  process.chdir(dir);
+  try {
+    const report = await runCheck('https://dev.to/someone/local-only', {
+      article: {
+        id: 1,
+        title: 'Local only',
+        slug: 'local-only',
+        username: 'someone',
+        publishedAt: '2023-01-01T00:00:00Z',
+        bodyMarkdown: md,
+      },
+    });
+    assert.equal(report.verdict, 'could-not-check');
+    assert.equal(report.reason, 'no code block tests an imported npm package');
+    assert.deepEqual(report.coverage, { checked: 0, total: 0 });
+    assert.equal(report.parsedNothingToCheck.length, 1);
+    assert.equal(report.blocks[0]!.mode, 'parsed-nothing-to-check');
+  } finally {
+    process.chdir(prev);
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

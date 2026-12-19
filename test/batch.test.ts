@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shouldCheck, pendingArticles, summarize, type BatchArticle, type BatchRow, type BatchState } from '../src/batch';
+import {
+  shouldCheck,
+  pendingArticles,
+  summarize,
+  urlsFromText,
+  statePathFor,
+  summaryPathFor,
+  type BatchArticle,
+  type BatchRow,
+  type BatchState,
+} from '../src/batch';
 
 function art(slug: string, bodyMarkdown: string): BatchArticle {
   return { id: 1, slug, url: `https://dev.to/u/${slug}`, title: slug, publishedAt: '2026-01-01T00:00:00Z', bodyMarkdown };
@@ -19,7 +29,7 @@ test('shouldCheck accepts JS/TS code or an install command', () => {
 
 test('pendingArticles skips completed slugs so a run can resume', () => {
   const state: BatchState = {
-    username: 'u',
+    key: 'u',
     selected: [art('a', ''), art('b', ''), art('c', '')],
     completed: { b: row('b', 'no-break-found') },
   };
@@ -28,7 +38,7 @@ test('pendingArticles skips completed slugs so a run can resume', () => {
 
 test('summarize counts verdicts, article errors and total seconds', () => {
   const state: BatchState = {
-    username: 'u',
+    key: 'u',
     selected: [art('a', ''), art('b', ''), art('c', '')],
     completed: {
       a: row('a', 'broken-by-updates', true),
@@ -42,4 +52,26 @@ test('summarize counts verdicts, article errors and total seconds', () => {
   assert.equal(s.totals.withArticleErrors, 2);
   assert.deepEqual(s.totals.verdicts, { 'broken-by-updates': 1, 'no-break-found': 1, 'article-error': 1 });
   assert.equal(s.articles.length, 3);
+});
+
+test('urlsFromText reads one URL per line, skipping blanks and comments', () => {
+  const text = [
+    '# a comment',
+    'https://dev.to/user/article-one',
+    '',
+    '   https://dev.to/user/article-two   ',
+    'not a url',
+  ].join('\n');
+  assert.deepEqual(urlsFromText(text), [
+    'https://dev.to/user/article-one',
+    'https://dev.to/user/article-two',
+    'not a url',
+  ]);
+});
+
+test('user and urls batches use separate state and summary files', () => {
+  assert.match(statePathFor('user', 'sholajegede'), /batch-sholajegede\.state\.json$/);
+  assert.match(statePathFor('urls', 'older-tutorials'), /batch-urls-older-tutorials\.state\.json$/);
+  assert.match(summaryPathFor('user', 'sholajegede'), /summary\.json$/);
+  assert.match(summaryPathFor('urls', 'older-tutorials'), /summary-older-tutorials\.json$/);
 });
