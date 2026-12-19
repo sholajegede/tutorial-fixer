@@ -38,3 +38,36 @@ test('a block that parses but tests no npm package does not count as checked', a
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('an import of a package that is not on npm is missing context, not an article error', async () => {
+  const md = [
+    'Use the helper:',
+    '',
+    '```ts',
+    "import { validateEmail } from '@utils/email-validator';",
+    'validateEmail("a@b.com");',
+    '```',
+  ].join('\n');
+  const prev = process.cwd();
+  const dir = mkdtempSync(join(tmpdir(), 'tf-check-'));
+  process.chdir(dir);
+  try {
+    const report = await runCheck('https://dev.to/someone/ghost-import', {
+      article: {
+        id: 2,
+        title: 'Ghost import',
+        slug: 'ghost-import',
+        username: 'someone',
+        publishedAt: '2023-01-01T00:00:00Z',
+        bodyMarkdown: md,
+      },
+    });
+    assert.equal(report.articleErrors.length, 0);
+    assert.equal(report.missingContext.length, 1);
+    assert.match(report.missingContext[0]!.detail, /@utils\/email-validator/);
+    assert.equal(report.verdict, 'could-not-check');
+  } finally {
+    process.chdir(prev);
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

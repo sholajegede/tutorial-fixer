@@ -37,9 +37,9 @@ test('dependencies are read from package.json blocks', () => {
   assert.deepEqual(
     [...a.pkgRefs.values()],
     [
-      { name: 'express' },
-      { name: 'dotenv', pinned: '16.0.0' },
-      { name: 'nodemon' },
+      { name: 'express', source: 'package.json' },
+      { name: 'dotenv', pinned: '16.0.0', source: 'package.json' },
+      { name: 'nodemon', source: 'package.json' },
     ],
   );
 });

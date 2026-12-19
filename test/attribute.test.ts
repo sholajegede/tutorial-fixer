@@ -38,6 +38,7 @@ function reportWith(errors: ArticleError[]): CheckReport {
     culprit: null,
     culprits: [],
     articleErrors: errors,
+    missingContext: [],
     blocks: [],
     parsedNothingToCheck: [],
     bisectUntested: [],

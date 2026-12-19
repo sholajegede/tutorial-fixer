@@ -45,9 +45,9 @@ test('an unknown block index is rejected', () => {
   assert.equal(r.ok, false);
 });
 
-test('substitution preserves the indentation of an indented fence', () => {
+test('substitution preserves indentation of an indented fence', () => {
   const md = '- list\n\n  ```js\n  const a = 1;\n  ```\n';
   const r = substituteBlock(md, 0, 'const a = 2;');
   assert.equal(r.ok, true);
-  assert.equal(r.markdown, '- list\n\n  ```js\nconst a = 2;\n  ```\n');
+  assert.equal(r.markdown, '- list\n\n  ```js\n  const a = 2;\n  ```\n');
 });

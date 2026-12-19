@@ -23,12 +23,12 @@ test('flags are skipped, -D included as package', () => {
 
 test('yarn add with an exact pinned version', () => {
   const m = names('shell', 'yarn add react@18.2.0');
-  assert.deepEqual([...m.values()], [{ name: 'react', pinned: '18.2.0' }]);
+  assert.deepEqual([...m.values()], [{ name: 'react', pinned: '18.2.0', source: 'install' }]);
 });
 
 test('range versions are not treated as pins', () => {
   const m = names('shell', 'bun add zod@^3.22.0');
-  assert.deepEqual([...m.values()], [{ name: 'zod' }]);
+  assert.deepEqual([...m.values()], [{ name: 'zod', source: 'install' }]);
 });
 
 test('scoped packages across package managers', () => {
@@ -82,7 +82,7 @@ test('an install pin survives a matching import', () => {
     block('shell', 'npm install react@18.2.0'),
     block('js', "import React from 'react';"),
   ]);
-  assert.deepEqual([...m.values()], [{ name: 'react', pinned: '18.2.0' }]);
+  assert.deepEqual([...m.values()], [{ name: 'react', pinned: '18.2.0', source: 'install' }]);
 });
 
 test('json blocks contribute nothing via imports alone', () => {
@@ -95,10 +95,10 @@ test('parsePackageJsonDeps reads deps, devDeps and exact pins', () => {
     JSON.stringify({ dependencies: { express: '^4.17.0', dotenv: '16.0.0' }, devDependencies: { tsx: '^4.0.0' }, peerDependencies: { react: '19.0.0' } }),
   );
   assert.deepEqual(refs, [
-    { name: 'express' },
-    { name: 'dotenv', pinned: '16.0.0' },
-    { name: 'tsx' },
-    { name: 'react', pinned: '19.0.0' },
+    { name: 'express', source: 'package.json' },
+    { name: 'dotenv', pinned: '16.0.0', source: 'package.json' },
+    { name: 'tsx', source: 'package.json' },
+    { name: 'react', pinned: '19.0.0', source: 'package.json' },
   ]);
 });
 
@@ -109,7 +109,7 @@ test('parsePackageJsonDeps tolerates invalid JSON and bad names', () => {
 
 test('collectPackages reads dependencies from package.json blocks', () => {
   const m = collectPackages([block('json', JSON.stringify({ dependencies: { express: '4.17.1' } }))]);
-  assert.deepEqual([...m.values()], [{ name: 'express', pinned: '4.17.1' }]);
+  assert.deepEqual([...m.values()], [{ name: 'express', pinned: '4.17.1', source: 'package.json' }]);
 });
 
 test('extractImports captures default, named, aliased and namespace bindings', () => {
