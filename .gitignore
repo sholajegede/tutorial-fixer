@@ -1,0 +1,8 @@
+node_modules/
+reports/
+.work/
+.env
+CLAUDE.md
+AGENTS.md
+BUILD_PLAN.md
+BUILD_LOG.md
