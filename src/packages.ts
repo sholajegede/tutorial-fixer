@@ -68,6 +68,15 @@ export function extractImports(code: string): ImportInfo[] {
   return out;
 }
 
+export function packageImportsIn(code: string, pkgNames: string[]): string[] {
+  const used: string[] = [];
+  for (const imp of extractImports(code)) {
+    const pkg = moduleToPackage(imp.module);
+    if (pkg && pkgNames.includes(pkg) && imp.bindings.length > 0 && !used.includes(pkg)) used.push(pkg);
+  }
+  return used;
+}
+
 export function parsePackageJsonDeps(code: string): PkgRef[] {
   let json: Record<string, unknown>;
   try {
@@ -102,22 +111,24 @@ export function moduleToPackage(spec: string): string | null {
   return NPM_NAME_RE.test(name) ? name : null;
 }
 
-function addInstallRefs(line: string, map: Map<string, PkgRef>): void {
-  for (const segment of line.split(/&&|;/)) {
-    const m = INSTALL_CMD_RE.exec(segment.trim());
-    if (!m?.[1]) continue;
-    for (const token of m[1].split(/\s+/)) {
-      if (!token || token.startsWith('-') || token.startsWith('.') || token.startsWith('/')) continue;
-      const t = TOKEN_RE.exec(token);
-      if (!t) continue;
-      const name = t[1]!;
-      if (!NPM_NAME_RE.test(name)) continue;
-      const ver = t[2];
-      const pinned = ver && EXACT_VERSION_RE.test(ver) ? ver : undefined;
-      const existing = map.get(name);
-      if (pinned) map.set(name, { name, pinned });
-      else if (existing?.pinned) map.set(name, { name, pinned: existing.pinned });
-      else map.set(name, { name });
+function addInstallRefs(code: string, map: Map<string, PkgRef>): void {
+  for (const rawLine of code.split('\n')) {
+    for (const segment of rawLine.split(/&&|;/)) {
+      const m = INSTALL_CMD_RE.exec(segment.trim());
+      if (!m?.[1]) continue;
+      for (const token of m[1].split(/\s+/)) {
+        if (!token || token.startsWith('-') || token.startsWith('.') || token.startsWith('/')) continue;
+        const t = TOKEN_RE.exec(token);
+        if (!t) continue;
+        const name = t[1]!;
+        if (!NPM_NAME_RE.test(name)) continue;
+        const ver = t[2];
+        const pinned = ver && EXACT_VERSION_RE.test(ver) ? ver : undefined;
+        const existing = map.get(name);
+        if (pinned) map.set(name, { name, pinned });
+        else if (existing?.pinned) map.set(name, { name, pinned: existing.pinned });
+        else map.set(name, { name });
+      }
     }
   }
 }

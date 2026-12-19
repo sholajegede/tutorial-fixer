@@ -36,7 +36,7 @@ export function parseDevUrl(input: string): { username: string; slug: string } {
   }
   const username = parts[0]!;
   const slug = parts[1]!;
-  if (!/^[A-Za-z0-9-]+$/.test(username) || !/^[a-z0-9-]+$/.test(slug)) {
+  if (!/^[A-Za-z0-9_-]+$/.test(username) || !/^[a-z0-9_-]+$/.test(slug)) {
     throw new AppError('bad-url', `URL path must look like /<username>/<article-slug>: ${input}`);
   }
   return { username, slug };

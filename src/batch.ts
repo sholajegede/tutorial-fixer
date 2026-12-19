@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { listArticles, type DevArticle, type ArticleInfo } from './devApi';
+import { basename, join } from 'node:path';
+import { listArticles, fetchArticle, type DevArticle, type ArticleInfo } from './devApi';
 import { fetchJson } from './http';
 import { analyzeArticle } from './analyze';
 import { runCheck, type CheckReport } from './check';
@@ -29,13 +29,35 @@ export interface BatchRow {
 }
 
 export interface BatchState {
-  username: string;
+  key: string;
   selected: BatchArticle[];
   completed: Record<string, BatchRow>;
 }
 
+export type BatchKind = 'user' | 'urls';
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const CONCURRENCY = 2;
+
+export function urlsFromText(text: string): string[] {
+  return text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith('#'));
+}
+
+export function statePathFor(kind: BatchKind, key: string): string {
+  // 'user' keeps the original path so cached selections survive from earlier runs.
+  return kind === 'user'
+    ? join(process.cwd(), '.work', `batch-${key}.state.json`)
+    : join(process.cwd(), '.work', `batch-urls-${key}.state.json`);
+}
+
+export function summaryPathFor(kind: BatchKind, key: string): string {
+  return kind === 'user'
+    ? join(process.cwd(), 'reports', 'summary.json')
+    : join(process.cwd(), 'reports', `summary-${key}.json`);
+}
 
 export function shouldCheck(article: BatchArticle): boolean {
   const a = analyzeArticle(article.bodyMarkdown);
@@ -61,13 +83,13 @@ export function pendingArticles(state: BatchState): BatchArticle[] {
   return state.selected.filter((a) => !state.completed[a.slug]);
 }
 
-export function summarize(username: string, state: BatchState) {
+export function summarize(key: string, state: BatchState) {
   const rows = state.selected.map((a) => state.completed[a.slug]).filter((r): r is BatchRow => Boolean(r));
   const verdictCounts: Record<string, number> = {};
   for (const r of rows) verdictCounts[r.verdict] = (verdictCounts[r.verdict] ?? 0) + 1;
   return {
     generatedAt: new Date().toISOString(),
-    username,
+    key,
     totals: {
       selected: state.selected.length,
       completed: rows.length,
@@ -89,7 +111,13 @@ function saveState(path: string, state: BatchState): void {
 
 function verdictCell(r: BatchRow): string {
   const base =
-    r.verdict === 'broken-by-updates' ? 'broken' : r.verdict === 'no-break-found' ? 'no-break' : r.verdict === 'article-error' ? 'article-error' : 'could-not-check';
+    r.verdict === 'broken-by-updates'
+      ? 'broken'
+      : r.verdict === 'no-break-found'
+        ? 'no-break'
+        : r.verdict === 'article-error'
+          ? 'article-error'
+          : 'could-not-check';
   return r.hasArticleErrors && r.verdict === 'broken-by-updates' ? `${base}+article-error` : base;
 }
 
@@ -112,42 +140,64 @@ function printTable(rows: BatchRow[]): void {
   }
 }
 
-export async function runBatch(username: string): Promise<void> {
-  const statePath = join(process.cwd(), '.work', `batch-${username}.state.json`);
-  let state: BatchState = { username, selected: [], completed: {} };
+async function selectByUsername(username: string): Promise<BatchArticle[]> {
+  console.log(`batch: listing articles for ${username}…`);
+  const list = await listArticles(username);
+  const selected: BatchArticle[] = [];
+  for (const meta of list) {
+    const full = await fetchJson<DevArticle>(`https://dev.to/api/articles/${meta.id}`, 30000);
+    const article: BatchArticle = {
+      id: meta.id,
+      slug: meta.slug,
+      url: full.url || `https://dev.to/${username}/${meta.slug}`,
+      title: meta.title,
+      publishedAt: meta.published_at,
+      bodyMarkdown: full.body_markdown ?? '',
+    };
+    if (shouldCheck(article)) selected.push(article);
+    await sleep(400);
+  }
+  console.log(`batch: ${list.length} articles listed, ${selected.length} have JS/TS code or an install command`);
+  return selected;
+}
+
+async function selectByUrls(urls: string[]): Promise<BatchArticle[]> {
+  const selected: BatchArticle[] = [];
+  for (const url of urls) {
+    const info: ArticleInfo = await fetchArticle(url);
+    selected.push({
+      id: info.id,
+      slug: info.slug,
+      url,
+      title: info.title,
+      publishedAt: info.publishedAt,
+      bodyMarkdown: info.bodyMarkdown,
+    });
+    await sleep(400);
+  }
+  return selected;
+}
+
+async function runBatchJob(kind: BatchKind, key: string, select: () => Promise<BatchArticle[]>): Promise<void> {
+  const statePath = statePathFor(kind, key);
+  const summaryPath = summaryPathFor(kind, key);
+  let state: BatchState = { key, selected: [], completed: {} };
   if (existsSync(statePath)) {
     try {
       const parsed = JSON.parse(readFileSync(statePath, 'utf8')) as BatchState;
-      if (parsed.username === username && Array.isArray(parsed.selected)) state = parsed;
+      if (parsed.key === key && Array.isArray(parsed.selected)) state = parsed;
     } catch {
       // corrupt state — start fresh
     }
   }
 
   if (state.selected.length === 0) {
-    console.log(`batch: listing articles for ${username}…`);
-    const list = await listArticles(username);
-    const selected: BatchArticle[] = [];
-    for (const meta of list) {
-      const full = await fetchJson<DevArticle>(`https://dev.to/api/articles/${meta.id}`, 30000);
-      const article: BatchArticle = {
-        id: meta.id,
-        slug: meta.slug,
-        url: full.url || `https://dev.to/${username}/${meta.slug}`,
-        title: meta.title,
-        publishedAt: meta.published_at,
-        bodyMarkdown: full.body_markdown ?? '',
-      };
-      if (shouldCheck(article)) selected.push(article);
-      await sleep(400);
-    }
-    state = { username, selected, completed: state.completed };
+    state = { key, selected: await select(), completed: state.completed };
     saveState(statePath, state);
-    console.log(`batch: ${list.length} articles listed, ${selected.length} have JS/TS code or an install command`);
   }
 
   const queue = pendingArticles(state);
-  console.log(`batch: ${queue.length} to check (${Object.keys(state.completed).length} already done, resuming)`);
+  console.log(`batch[${key}]: ${state.selected.length} selected, ${queue.length} to check (${Object.keys(state.completed).length} already done, resuming)`);
   let cursor = 0;
   const worker = async () => {
     while (cursor < queue.length) {
@@ -159,7 +209,7 @@ export async function runBatch(username: string): Promise<void> {
           id: a.id,
           title: a.title,
           slug: a.slug,
-          username,
+          username: key,
           publishedAt: a.publishedAt,
           bodyMarkdown: a.bodyMarkdown,
         };
@@ -186,13 +236,31 @@ export async function runBatch(username: string): Promise<void> {
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-  const summary = summarize(username, state);
+  const summary = summarize(key, state);
   mkdirSync(join(process.cwd(), 'reports'), { recursive: true });
-  writeFileSync(join(process.cwd(), 'reports', 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  writeFileSync(summaryPath, JSON.stringify(summary, null, 2) + '\n');
 
   console.log('');
   printTable(summary.articles);
   console.log('');
   console.log(`Totals: ${summary.totals.completed}/${summary.totals.selected} checked · ${JSON.stringify(summary.totals.verdicts)} · ${summary.totals.withArticleErrors} with article errors · ${summary.totals.seconds}s total`);
-  console.log('Summary: reports/summary.json');
+  console.log(`Summary: ${summaryPath}`);
+}
+
+export async function runBatch(username: string): Promise<void> {
+  const key = username.replace(/^@/, '');
+  await runBatchJob('user', key, () => selectByUsername(key));
+}
+
+export async function runUrlsBatch(file: string): Promise<void> {
+  let text: string;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch {
+    throw new AppError('bad-urls-file', `Cannot read URL list file: ${file}`);
+  }
+  const urls = urlsFromText(text);
+  if (urls.length === 0) throw new AppError('bad-urls-file', `No DEV article URLs found in ${file}`);
+  const key = basename(file).replace(/\.[^.]*$/, '');
+  await runBatchJob('urls', key, () => selectByUrls(urls));
 }

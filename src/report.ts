@@ -40,11 +40,13 @@ export function printSummary(r: CheckReport): void {
   if (r.updateBreaks.length > 0) {
     w(`\nUpdate breaks (${r.updateBreaks.length}):\n`);
     for (const b of r.updateBreaks.slice(0, 12)) {
-      w(`  ${b.pkg} ${b.thenVersion} → ${b.nowVersion} · ${b.file}:${b.line} ${b.code}: ${b.message}\n`);
+      const versions = b.pkg ? `${b.pkg} ${b.thenVersion} → ${b.nowVersion}` : 'package undetermined';
+      w(`  ${versions} · ${b.file}:${b.line} ${b.code}: ${b.message}\n`);
     }
     if (r.updateBreaks.length > 12) w(`  … ${r.updateBreaks.length - 12} more in the report\n`);
     if (r.culprits.length === 0) w('  no single package update reproduces the errors on its own (combination)\n');
     else w(`  caused by: ${r.culprits.join(', ')}\n`);
+    if (r.bisectUntested.length > 0) w(`  could not test this package alone (install failed): ${r.bisectUntested.join(', ')}\n`);
   }
 
   if (r.articleErrors.length > 0) {
@@ -73,8 +75,9 @@ export function printSummary(r: CheckReport): void {
   const snippets = r.blocks.filter((b) => b.mode === 'snippet').length;
   const files = r.blocks.filter((b) => b.mode === 'file' || b.mode === 'mislabelled-file').length;
   const skipped = r.blocks.filter((b) => b.mode === 'not-checkable' || b.mode === 'does-not-parse').length;
+  const nothing = r.parsedNothingToCheck.length;
   if (r.blocks.length > 0) {
-    w(`\nBlocks: ${files} from files, ${snippets} checked as snippets, ${skipped} excluded (not parseable)\n`);
+    w(`\nBlocks: ${files} from files, ${snippets} checked as snippets, ${nothing} parsed nothing to check, ${skipped} excluded (not parseable)\n`);
   }
   if (r.unplacedOther.length > 0) {
     w(`Unplaced non-code blocks: ${r.unplacedOther.map((b) => `#${b.index + 1} (${b.lang}, line ${b.line})`).join(', ')}\n`);

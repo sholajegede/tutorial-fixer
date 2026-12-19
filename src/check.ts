@@ -3,18 +3,29 @@ import { join } from 'node:path';
 import { fetchArticle, type ArticleInfo } from './devApi';
 import { analyzeArticle, isCodeBlock } from './analyze';
 import type { Lang } from './extract';
-import { moduleToPackage, type ImportInfo } from './packages';
+import { moduleToPackage, packageImportsIn, type ImportInfo } from './packages';
 import { fetchRegistryDoc, latestStable, newestStableOnOrBefore, earliestStable, type RegistryDoc } from './versions';
 import { assertDockerAvailable, ensureNodeImage, runInProjectContainer } from './docker';
 import { parseTscErrors, type TscError } from './tsc';
 import { writeProject, type ProjectFile } from './buildProject';
 import { detectExt, alternateExt, prepareSnippet, anyDecl, unknownNamesFromErrors } from './snippets';
-import { diffErrors, type BindingOrigin } from './compare';
+import { diffErrors, errorKey, reproducesBreaks, type BindingOrigin } from './compare';
 import { AppError } from './errors';
 import { writeReportFile } from './report';
 
 const INSTALL_SCRIPT = 'npm install --ignore-scripts --no-audit --no-fund --loglevel=error';
 const TYPECHECK_SCRIPT = './node_modules/.bin/tsc --noEmit --pretty false';
+
+// Bump when pipeline behaviour changes, so fix can tell stale reports apart.
+export const PIPELINE_VERSION = 3;
+
+export interface RunCheckOptions {
+  article?: ArticleInfo;
+  /** Verify-only mode: build and type check just the NOW copy, no bisect. */
+  nowOnly?: boolean;
+  workRootOverride?: string;
+  writeReport?: boolean;
+}
 
 export type Verdict = 'no-break-found' | 'broken-by-updates' | 'article-error' | 'could-not-check';
 
@@ -59,12 +70,18 @@ export interface UpdateBreak {
   col: number;
   code: string;
   message: string;
-  pkg: string;
-  thenVersion: string;
-  nowVersion: string;
+  pkg: string | null;
+  thenVersion: string | null;
+  nowVersion: string | null;
 }
 
-export type BlockMode = 'file' | 'snippet' | 'mislabelled-file' | 'does-not-parse' | 'not-checkable';
+export type BlockMode =
+  | 'file'
+  | 'snippet'
+  | 'mislabelled-file'
+  | 'does-not-parse'
+  | 'not-checkable'
+  | 'parsed-nothing-to-check';
 
 export interface BlockStatus {
   index: number;
@@ -76,6 +93,7 @@ export interface BlockStatus {
 
 export interface CheckReport {
   tool: string;
+  pipeline: string;
   url: string;
   title: string;
   slug: string;
@@ -94,6 +112,8 @@ export interface CheckReport {
   culprits: string[];
   articleErrors: ArticleError[];
   blocks: BlockStatus[];
+  parsedNothingToCheck: Array<{ index: number; lang: Lang; line: number }>;
+  bisectUntested: string[];
   unplacedOther: Array<{ index: number; lang: Lang; line: number }>;
   duplicatePaths: string[];
   unsupportedBlocks: number;
@@ -106,7 +126,7 @@ function tail(text: string, n = 2000): string {
   return t.length <= n ? t : t.slice(t.length - n);
 }
 
-export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}): Promise<CheckReport> {
+export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise<CheckReport> {
   const started = Date.now();
   const article = opts.article ?? (await fetchArticle(url));
   const analysis = analyzeArticle(article.bodyMarkdown);
@@ -120,6 +140,7 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
 
   const base = {
     tool: 'tutorial-fixer',
+    pipeline: String(PIPELINE_VERSION),
     url,
     title: article.title,
     slug: article.slug,
@@ -135,6 +156,8 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
     culprits: [] as string[],
     articleErrors,
     blocks: [] as BlockStatus[],
+    parsedNothingToCheck: [] as CheckReport['parsedNothingToCheck'],
+    bisectUntested: [] as string[],
     unplacedOther: analysis.unplacedOther.map((b) => ({ index: b.index, lang: b.lang, line: b.line })),
     duplicatePaths: [] as string[],
     unsupportedBlocks: analysis.unsupportedCount,
@@ -142,7 +165,7 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
   };
 
   const reportsDir = join(process.cwd(), 'reports');
-  const workRoot = join(process.cwd(), '.work', article.slug);
+  const workRoot = opts.workRootOverride ?? join(process.cwd(), '.work', article.slug);
 
   const done = (
     extra: Omit<Partial<CheckReport>, 'verdict' | 'reason' | 'coverage'> & {
@@ -152,7 +175,7 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
     },
   ): CheckReport => {
     const report: CheckReport = { ...base, ...extra, seconds: (Date.now() - started) / 1000 };
-    writeReportFile(report, reportsDir);
+    if (opts.writeReport !== false) writeReportFile(report, reportsDir);
     return report;
   };
 
@@ -267,10 +290,31 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
       blockStatus.set(b.index, { index: b.index, lang: b.lang, line: b.line, mode: 'snippet', path: prep.path });
     }
 
-    const checkedCount = [...blockStatus.values()].filter((s) => s.mode === 'file' || s.mode === 'mislabelled-file' || s.mode === 'snippet').length;
-    const coverage = { checked: checkedCount, total: analysis.codeBlockTotal };
+    // A block only counts as checked if it uses a name from a real imported npm
+    // package (its own imports, or imports carried over from earlier blocks).
+    // Blocks that parse but test no package are "parsed, nothing to check".
+    const pkgNames = articlePlans.map((p) => p.name);
+    const parsedNothingToCheck: CheckReport['parsedNothingToCheck'] = [];
+    const qualifying = new Set<number>();
+    for (const s of blockStatus.values()) {
+      const parsed = s.mode === 'file' || s.mode === 'mislabelled-file' || s.mode === 'snippet';
+      const raw = parsed
+        ? projectFiles.find((f) => f.path === s.path)?.content
+        : analysis.blocks.find((b) => b.index === s.index)?.code;
+      const uses = raw ? packageImportsIn(raw, pkgNames) : [];
+      if (uses.length > 0) qualifying.add(s.index);
+      if (parsed && uses.length === 0) {
+        s.mode = 'parsed-nothing-to-check';
+        parsedNothingToCheck.push({ index: s.index, lang: s.lang, line: s.line });
+      }
+    }
+    const checkedCount = [...blockStatus.values()].filter(
+      (s) => (s.mode === 'file' || s.mode === 'mislabelled-file' || s.mode === 'snippet') && qualifying.has(s.index),
+    ).length;
+    const coverage = { checked: checkedCount, total: qualifying.size };
     base.blocks = [...blockStatus.values()].sort((a, b) => a.index - b.index);
     base.packages = articlePlans;
+    base.parsedNothingToCheck = parsedNothingToCheck;
 
     const seenPaths = new Set<string>();
     for (const p of analysis.placed) {
@@ -278,6 +322,13 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
       seenPaths.add(p.path);
     }
 
+    if (coverage.total === 0) {
+      return done({
+        verdict: articleErrors.length > 0 ? 'article-error' : 'could-not-check',
+        reason: 'no code block tests an imported npm package',
+        coverage,
+      });
+    }
     if (checkedCount === 0) {
       return done({
         verdict: articleErrors.length > 0 ? 'article-error' : 'could-not-check',
@@ -287,21 +338,24 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
     }
 
     // Only article packages drive break attribution; infra is tool-added.
-    const pkgNames = articlePlans.map((p) => p.name);
-    const bindings: BindingOrigin[] = [];
-    const seenBindings = new Set<string>();
-    for (const imps of analysis.importsByBlockIndex.values()) {
-      for (const imp of imps) {
-        const pkg = moduleToPackage(imp.module);
-        if (!pkg || !pkgNames.includes(pkg)) continue;
-        for (const b of imp.bindings) {
-          if (!seenBindings.has(b)) {
-            seenBindings.add(b);
-            bindings.push({ binding: b, pkg });
+    const bindingsFor = (names: string[]): BindingOrigin[] => {
+      const out: BindingOrigin[] = [];
+      const seen = new Set<string>();
+      for (const imps of analysis.importsByBlockIndex.values()) {
+        for (const imp of imps) {
+          const pkg = moduleToPackage(imp.module);
+          if (!pkg || !names.includes(pkg)) continue;
+          for (const b of imp.bindings) {
+            if (!seen.has(b)) {
+              seen.add(b);
+              out.push({ binding: b, pkg });
+            }
           }
         }
       }
-    }
+      return out;
+    };
+    const bindings = bindingsFor(pkgNames);
 
     await assertDockerAvailable();
     await ensureNodeImage();
@@ -333,9 +387,10 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
       thenDeps[p.name] = p.then;
       nowDeps[p.name] = p.now;
     }
-    const tsPlan = infraPlans.find((p) => p.name === 'typescript')!;
-    const thenDev: Record<string, string> = { typescript: tsPlan.then };
-    const nowDev: Record<string, string> = { typescript: tsPlan.now };
+    // If the article installs typescript itself it is already an article package.
+    const tsPlan = infraPlans.find((p) => p.name === 'typescript');
+    const thenDev: Record<string, string> = tsPlan ? { typescript: tsPlan.then } : {};
+    const nowDev: Record<string, string> = tsPlan ? { typescript: tsPlan.now } : {};
     for (const p of infraPlans) {
       if (p.name === 'typescript') continue;
       if (p.name === 'react' || p.name === 'react-dom') {
@@ -352,7 +407,11 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
 
     const checkCopy = async (dir: string, deps: Record<string, string>, devDeps: Record<string, string>): Promise<CopyResult> => {
       writeProject(dir, projectFiles, { deps, devDeps });
-      const install = await runInProjectContainer(dir, INSTALL_SCRIPT, { offline: false, timeoutMs: 300_000, useNpmCache: true });
+      let install = await runInProjectContainer(dir, INSTALL_SCRIPT, { offline: false, timeoutMs: 300_000, useNpmCache: true });
+      if (install.code !== 0 && /ERESOLVE/.test(install.stderr || install.stdout)) {
+        base.warnings.push(`peer-dependency conflict during install in ${dir}; retried with --legacy-peer-deps`);
+        install = await runInProjectContainer(dir, `${INSTALL_SCRIPT} --legacy-peer-deps`, { offline: false, timeoutMs: 300_000, useNpmCache: true });
+      }
       if (install.code !== 0) {
         return { installOk: false, installLog: tail(install.stderr || install.stdout), typecheckOk: null, errors: [] };
       }
@@ -380,24 +439,33 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
       return { installOk: true, installLog: '', typecheckOk: tc.code === 0, errors };
     };
 
-    const thenRes = await checkCopy(join(workRoot, 'then'), thenDeps, thenDev);
+    let thenRes: CopyResult | null = null;
+    if (!opts.nowOnly) {
+      thenRes = await checkCopy(join(workRoot, 'then'), thenDeps, thenDev);
+    }
     const nowRes = await checkCopy(join(workRoot, 'now'), nowDeps, nowDev);
     base.then = thenRes;
     base.now = nowRes;
 
-    if (!thenRes.installOk || !nowRes.installOk) {
-      const failed = !thenRes.installOk ? thenRes : nowRes;
-      const which = !thenRes.installOk ? 'THEN' : 'NOW';
+    if (nowRes.installOk === false || (thenRes !== null && !thenRes.installOk)) {
+      const failed = thenRes !== null && !thenRes.installOk ? thenRes : nowRes;
+      const which = thenRes !== null && !thenRes.installOk ? 'THEN' : 'NOW';
       return done({
         verdict: 'could-not-check',
         reason: `npm install failed inside Docker for the ${which} copy: ${failed.installLog.split('\n').at(-1) ?? failed.installLog}`,
-        coverage,
+        coverage: { checked: 0, total: analysis.codeBlockTotal },
       });
     }
 
-    const diff = diffErrors(thenRes.errors, nowRes.errors, pkgNames, bindings);
+    if (opts.nowOnly) {
+      const verdict: Verdict = nowRes.errors.length > 0 || articleErrors.length > 0 ? 'article-error' : 'no-break-found';
+      return done({ verdict, reason: null, coverage });
+    }
+
+    const infraSet = { pkgNames: infraPlans.map((p) => p.name), bindings: bindingsFor(infraPlans.map((p) => p.name)) };
+    const diff = diffErrors(thenRes?.errors ?? [], nowRes.errors, { pkgNames, bindings }, infraSet);
     const updateBreaks: UpdateBreak[] = diff.breaks.map(({ err, pkg }) => {
-      const plan = articlePlans.find((p) => p.name === pkg)!;
+      const plan = pkg ? articlePlans.find((p) => p.name === pkg) : undefined;
       return {
         block: fileBlock.get(err.file) ?? null,
         file: err.file,
@@ -405,11 +473,16 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
         col: err.col,
         code: err.code,
         message: err.message,
-        pkg,
-        thenVersion: plan.then,
-        nowVersion: plan.now,
+        pkg: pkg ?? null,
+        thenVersion: plan ? plan.then : null,
+        nowVersion: plan ? plan.now : null,
       };
     });
+    for (const e of diff.infraDrift) {
+      base.warnings.push(
+        `error changed between THEN and NOW but involves tool-added infra types, not an article package: ${e.file}:${e.line} ${e.code}: ${e.message}`,
+      );
+    }
     base.updateBreaks = updateBreaks;
 
     for (const e of diff.articleErrors) {
@@ -423,17 +496,30 @@ export async function runCheck(url: string, opts: { article?: ArticleInfo } = {}
     let culprit: string | null = null;
     const culprits: string[] = [];
     if (updateBreaks.length > 0) {
-      const breakKeys = new Set(updateBreaks.map((b) => `${b.file}|${b.line}|${b.col}|${b.code}|${b.message}`));
+      const breakKeys = new Set(
+        updateBreaks.map((b) => errorKey({ file: b.file, line: b.line, col: b.col, code: b.code, message: b.message })),
+      );
       for (const p of articlePlans.filter((x) => x.changed)) {
         const deps = { ...thenDeps, [p.name]: p.now };
         const vdir = join(workRoot, 'bisect', p.name.replace(/[^A-Za-z0-9._-]/g, '_'));
         const out = await checkCopy(vdir, deps, thenDev);
-        const reproduces =
-          !out.installOk ||
-          out.errors.some((e) => breakKeys.has(`${e.file}|${e.line}|${e.col}|${e.code}|${e.message}`));
-        if (reproduces) culprits.push(p.name);
+        if (!out.installOk) {
+          base.bisectUntested.push(p.name);
+          continue;
+        }
+        if (reproducesBreaks(out.installOk, out.errors, breakKeys)) culprits.push(p.name);
       }
       culprit = culprits[0] ?? null;
+      if (culprits.length === 1) {
+        const plan = articlePlans.find((p) => p.name === culprits[0])!;
+        for (const b of updateBreaks) {
+          if (b.pkg === null) {
+            b.pkg = plan.name;
+            b.thenVersion = plan.then;
+            b.nowVersion = plan.now;
+          }
+        }
+      }
     }
     base.culprits = culprits;
     base.culprit = culprit;
