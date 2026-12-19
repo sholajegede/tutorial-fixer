@@ -23,10 +23,12 @@ export function substituteBlock(markdown: string, blockIndex: number, newCode: s
   const openingLine = markdown.slice(block.start, openingEnd);
   const closingStart = markdown.lastIndexOf('\n', block.end - 2) + 1;
   const closingLine = markdown.slice(closingStart, Math.min(block.end, markdown.length)).trimEnd();
+  const indent = /^[ \t]*/.exec(openingLine)?.[0] ?? '';
+  const indentedCode = indent ? newCode.split('\n').map((l) => (l.length > 0 ? indent + l : l)).join('\n') : newCode;
   const hadTrailingNewline = markdown.slice(0, Math.min(block.end, markdown.length)).endsWith('\n');
   const tail = hadTrailingNewline ? '\n' : '';
   const replaced =
-    `${markdown.slice(0, block.start)}${openingLine}\n${newCode}\n${closingLine}${tail}` +
+    `${markdown.slice(0, block.start)}${openingLine}\n${indentedCode}\n${closingLine}${tail}` +
     markdown.slice(Math.min(block.end, markdown.length));
   const after = extractCodeBlocks(replaced);
   if (after.blocks.length !== blocks.length) {

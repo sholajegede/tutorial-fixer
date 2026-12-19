@@ -3,6 +3,7 @@ import type { CodeBlock } from './extract';
 export interface PkgRef {
   name: string;
   pinned?: string;
+  source: 'install' | 'import' | 'package.json';
 }
 
 export interface ImportInfo {
@@ -90,8 +91,8 @@ export function parsePackageJsonDeps(code: string): PkgRef[] {
     if (deps === null || typeof deps !== 'object' || Array.isArray(deps)) continue;
     for (const [name, range] of Object.entries(deps as Record<string, unknown>)) {
       if (typeof range !== 'string' || !NPM_NAME_RE.test(name)) continue;
-      if (EXACT_VERSION_RE.test(range.trim())) out.push({ name, pinned: range.trim() });
-      else out.push({ name });
+      if (EXACT_VERSION_RE.test(range.trim())) out.push({ name, pinned: range.trim(), source: "package.json" });
+      else out.push({ name, source: "package.json" });
     }
   }
   return out;
@@ -125,9 +126,9 @@ function addInstallRefs(code: string, map: Map<string, PkgRef>): void {
         const ver = t[2];
         const pinned = ver && EXACT_VERSION_RE.test(ver) ? ver : undefined;
         const existing = map.get(name);
-        if (pinned) map.set(name, { name, pinned });
-        else if (existing?.pinned) map.set(name, { name, pinned: existing.pinned });
-        else map.set(name, { name });
+        if (pinned) map.set(name, { name, pinned, source: "install" });
+        else if (existing?.pinned) map.set(name, { name, pinned: existing.pinned, source: "install" });
+        else map.set(name, { name, source: "install" });
       }
     }
   }
@@ -146,7 +147,7 @@ function addImportRefs(code: string, map: Map<string, PkgRef>): void {
   for (const m of code.matchAll(/^[ \t]*import\s*['"]([^'"\n]+)['"]/gm)) specs.push(m[1]!);
   for (const spec of specs) {
     const name = moduleToPackage(spec);
-    if (name && !map.has(name)) map.set(name, { name });
+    if (name && !map.has(name)) map.set(name, { name, source: "import" });
   }
 }
 

@@ -10,6 +10,7 @@ import { parseTscErrors, type TscError } from './tsc';
 import { writeProject, type ProjectFile } from './buildProject';
 import { detectExt, alternateExt, prepareSnippet, anyDecl, unknownNamesFromErrors } from './snippets';
 import { diffErrors, errorKey, reproducesBreaks, type BindingOrigin } from './compare';
+import { classifyTscError, classifyArticleErrorKind } from './classify';
 import { AppError } from './errors';
 import { writeReportFile } from './report';
 
@@ -17,7 +18,7 @@ const INSTALL_SCRIPT = 'npm install --ignore-scripts --no-audit --no-fund --logl
 const TYPECHECK_SCRIPT = './node_modules/.bin/tsc --noEmit --pretty false';
 
 // Bump when pipeline behaviour changes, so fix can tell stale reports apart.
-export const PIPELINE_VERSION = 3;
+export const PIPELINE_VERSION = 4;
 
 export interface RunCheckOptions {
   article?: ArticleInfo;
@@ -111,6 +112,7 @@ export interface CheckReport {
   culprit: string | null;
   culprits: string[];
   articleErrors: ArticleError[];
+  missingContext: Array<{ block: number | null; detail: string }>;
   blocks: BlockStatus[];
   parsedNothingToCheck: Array<{ index: number; lang: Lang; line: number }>;
   bisectUntested: string[];
@@ -155,6 +157,7 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
     culprit: null as string | null,
     culprits: [] as string[],
     articleErrors,
+    missingContext: [] as CheckReport['missingContext'],
     blocks: [] as BlockStatus[],
     parsedNothingToCheck: [] as CheckReport['parsedNothingToCheck'],
     bisectUntested: [] as string[],
@@ -198,7 +201,17 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
         doc = await getDoc(ref.name);
       } catch (e) {
         if (e instanceof AppError && e.code === 'unknown-package') {
-          articleErrors.push({ kind: 'unknown-package', block: null, detail: `Unknown npm package "${ref.name}" (referenced by the article)` });
+          if (ref.source === 'import') {
+            // The article imports a package it never installs and that is not
+            // on npm — a reader hits a module-not-found, which is missing
+            // context, not an error against a real package.
+            base.missingContext.push({
+              block: null,
+              detail: `"${ref.name}" is imported by the article but is not on npm and is never installed by it`,
+            });
+          } else {
+            articleErrors.push({ kind: 'unknown-package', block: null, detail: `Unknown npm package "${ref.name}" (referenced by the article)` });
+          }
           continue;
         }
         throw e;
@@ -214,7 +227,14 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
       }
       const now = latestStable(doc);
       if (!now) {
-        articleErrors.push({ kind: 'unknown-package', block: null, detail: `${ref.name} has no stable release on npm` });
+        if (ref.source === 'import') {
+          base.missingContext.push({
+            block: null,
+            detail: `"${ref.name}" is imported by the article but has no stable release on npm and is never installed by it`,
+          });
+        } else {
+          articleErrors.push({ kind: 'unknown-package', block: null, detail: `${ref.name} has no stable release on npm` });
+        }
         continue;
       }
       if (!then) {
@@ -242,10 +262,9 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
       const ext = p.path.split('.').pop()!;
       const det = detectExt(p.block.code, ext);
       if (!det.clean) {
-        articleErrors.push({
-          kind: 'does-not-parse',
+        base.missingContext.push({
           block: p.block.index,
-          detail: `${p.path} does not parse as .${ext} or .${alternateExt(ext)}; excluded from the check`,
+          detail: `${p.path} does not parse as .${ext} or .${alternateExt(ext)}; excluded from the check (partial or pseudo-code)`,
         });
         blockStatus.set(p.block.index, { index: p.block.index, lang: p.block.lang, line: p.block.line, mode: 'does-not-parse', path: p.path });
         continue;
@@ -276,10 +295,9 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
     for (const b of analysis.unplacedCode) {
       const prep = prepareSnippet(b, importsBefore(b.index));
       if (!prep.ok) {
-        articleErrors.push({
-          kind: 'not-checkable',
+        base.missingContext.push({
           block: b.index,
-          detail: `block #${b.index + 1} does not parse, even wrapped in a function or fragment; excluded from the verdict`,
+          detail: `block #${b.index + 1} does not parse, even wrapped in a function or fragment; excluded from the verdict (partial or pseudo-code)`,
         });
         blockStatus.set(b.index, { index: b.index, lang: b.lang, line: b.line, mode: 'not-checkable', path: null });
         continue;
@@ -486,11 +504,14 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
     base.updateBreaks = updateBreaks;
 
     for (const e of diff.articleErrors) {
-      articleErrors.push({
-        kind: 'type-error',
-        block: fileBlock.get(e.file) ?? null,
-        detail: `${e.file}${e.line ? `:${e.line}` : ''} ${e.code}: ${e.message}`,
-      });
+      const cls = classifyTscError(e, { pkgNames, bindings }, infraSet);
+      const detail = `${e.file}${e.line ? `:${e.line}` : ''} ${e.code}: ${e.message}`;
+      const block = fileBlock.get(e.file) ?? null;
+      if (cls === 'article-error') {
+        articleErrors.push({ kind: 'type-error', block, detail });
+      } else {
+        base.missingContext.push({ block, detail });
+      }
     }
 
     let culprit: string | null = null;

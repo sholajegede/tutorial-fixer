@@ -57,6 +57,14 @@ export function printSummary(r: CheckReport): void {
     if (r.articleErrors.length > 10) w(`  … ${r.articleErrors.length - 10} more in the report\n`);
   }
 
+  if (r.missingContext.length > 0) {
+    w(`\nMissing context, not counted (${r.missingContext.length}):\n`);
+    for (const e of r.missingContext.slice(0, 5)) {
+      w(`  ${e.block !== null ? `block #${e.block + 1}: ` : ''}${e.detail.slice(0, 140)}\n`);
+    }
+    if (r.missingContext.length > 5) w(`  … ${r.missingContext.length - 5} more in the report\n`);
+  }
+
   w('\n');
   w(`${copyLine('THEN copy', r.then)}\n`);
   w(`${copyLine('NOW copy', r.now)}\n`);
