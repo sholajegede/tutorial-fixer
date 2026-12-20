@@ -125,3 +125,30 @@ test('a fix that never verifies stops after three attempts and keeps the origina
   assert.equal(calls.length, 3);
   assert.equal(markdown, MD);
 });
+
+test('a fix that picks a deprecated name when a non-deprecated one is at least as close is rejected', async () => {
+  const suggestions = [
+    { name: 'getAccessToken', distance: 3, deprecated: false },
+    { name: 'getToken', distance: 9, deprecated: true },
+  ];
+  const block: FixableBlock = {
+    ...fixable(0, 'const { getAccessTokenRaw } = useKindeAuth();'),
+    suggestions,
+  };
+  const md = '```ts\nconst { getAccessTokenRaw } = useKindeAuth();\n```';
+  const calls: string[] = [];
+  const model: FixModel = {
+    async repair(req) {
+      calls.push(req.previousFeedback?.join(' ') ?? '');
+      if (calls.length === 1) return { fixedCode: 'const { getToken } = useKindeAuth();', reason: 'uses getToken', model: 'fake', tokens: 1 };
+      return { fixedCode: 'const { getAccessToken } = useKindeAuth();', reason: 'uses getAccessToken', model: 'fake', tokens: 1 };
+    },
+  };
+  const { verify, seen } = fakeVerifier([{ ok: true, errors: [] }]);
+  const { outcomes } = await runFixes(md, [block], { model, verify });
+  assert.equal(outcomes[0]!.status, 'fixed');
+  assert.equal(outcomes[0]!.attempts, 2);
+  assert.equal(outcomes[0]!.after, 'const { getAccessToken } = useKindeAuth();');
+  assert.match(calls[1]!, /deprecated/);
+  assert.equal(seen.length, 1);
+});

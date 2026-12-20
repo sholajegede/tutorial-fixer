@@ -1,0 +1,137 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/how-to-send-auth-codes-via-whatsapp-in-your-app-with-kinde-6k9",
+  "title": "How to Send Auth Codes via WhatsApp in Your App With Kinde",
+  "slug": "how-to-send-auth-codes-via-whatsapp-in-your-app-with-kinde-6k9",
+  "username": "sholajegede",
+  "publishedAt": "2026-05-15T00:38:16Z",
+  "checkedAt": "2026-12-19T21:05:32.105Z",
+  "packages": [
+    {
+      "name": "@kinde-oss/kinde-auth-nextjs",
+      "then": "2.12.1",
+      "now": "2.13.3",
+      "changed": true
+    },
+    {
+      "name": "next",
+      "then": "16.2.6",
+      "now": "16.5.3",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "25.8.0",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react",
+      "then": "19.2.6",
+      "now": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.2.6",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.2.14",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.2.3",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "app/api/example/route.ts",
+        "line": 23,
+        "col": 18,
+        "code": "TS2339",
+        "message": "Property 'phone' does not exist on type 'KindeUser<Record<string, any>>'."
+      }
+    ]
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "app/api/example/route.ts",
+        "line": 23,
+        "col": 18,
+        "code": "TS2339",
+        "message": "Property 'phone' does not exist on type 'KindeUser<Record<string, any>>'."
+      }
+    ]
+  },
+  "updateBreaks": [],
+  "culprit": null,
+  "culprits": [],
+  "articleErrors": [
+    {
+      "kind": "type-error",
+      "block": 2,
+      "detail": "app/api/example/route.ts:23 TS2339: Property 'phone' does not exist on type 'KindeUser<Record<string, any>>'."
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "lang": "ts",
+      "line": 163,
+      "mode": "file",
+      "path": "app/api/auth/[kindeAuth]/route.ts"
+    },
+    {
+      "index": 1,
+      "lang": "tsx",
+      "line": 177,
+      "mode": "file",
+      "path": "components/PhoneInviteButton.tsx"
+    },
+    {
+      "index": 2,
+      "lang": "ts",
+      "line": 208,
+      "mode": "file",
+      "path": "app/api/example/route.ts"
+    }
+  ],
+  "parsedNothingToCheck": [],
+  "bisectUntested": [],
+  "unplacedOther": [],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 0,
+  "warnings": [],
+  "verdict": "article-error",
+  "reason": null,
+  "coverage": {
+    "checked": 3,
+    "total": 3
+  },
+  "seconds": 132.338,
+  "missingContext": [
+    {
+      "block": 2,
+      "detail": "app/api/example/route.ts:23 TS2339: Property 'phone' does not exist on type 'KindeUser<Record<string, any>>'."
+    }
+  ],
+  "typeDisagreements": []
+}

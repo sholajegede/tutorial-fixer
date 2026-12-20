@@ -1,0 +1,390 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/how-to-add-free-trials-to-your-saas-without-friction-a-step-by-step-guide-with-kinde-23ce",
+  "title": "How to Add Free Trials to Your SaaS Without Friction: A Step-by-Step Guide With Kinde",
+  "slug": "how-to-add-free-trials-to-your-saas-without-friction-a-step-by-step-guide-with-kinde-23ce",
+  "username": "sholajegede",
+  "publishedAt": "2026-05-14T11:48:59Z",
+  "checkedAt": "2026-12-19T21:06:16.197Z",
+  "packages": [
+    {
+      "name": "@kinde/infrastructure",
+      "then": "0.9.0",
+      "now": "0.12.1",
+      "changed": true
+    },
+    {
+      "name": "@kinde-oss/kinde-auth-nextjs",
+      "then": "2.12.1",
+      "now": "2.13.3",
+      "changed": true
+    },
+    {
+      "name": "@kinde/webhooks",
+      "then": "1.2.0",
+      "now": "1.3.4",
+      "changed": true
+    },
+    {
+      "name": "next",
+      "then": "16.2.6",
+      "now": "16.5.3",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "25.7.0",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react",
+      "then": "19.2.6",
+      "now": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.2.6",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.2.14",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.2.3",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "app/api/webhooks/kinde/route.ts",
+        "line": 2,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde/webhooks\"' has no exported member 'getKindeWebhookDecodedEvent'."
+      },
+      {
+        "file": "app/api/webhooks/kinde/route.ts",
+        "line": 20,
+        "col": 11,
+        "code": "TS2304",
+        "message": "Cannot find name 'db'."
+      },
+      {
+        "file": "app/dashboard/analytics/page.tsx",
+        "line": 3,
+        "col": 44,
+        "code": "TS2307",
+        "message": "Cannot find module '@/components/AdvancedAnalyticsDashboard' or its corresponding type declarations."
+      },
+      {
+        "file": "components/FeatureGate.tsx",
+        "line": 31,
+        "col": 15,
+        "code": "TS2322",
+        "message": "Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+      },
+      {
+        "file": "components/TrialBanner.tsx",
+        "line": 29,
+        "col": 9,
+        "code": "TS2322",
+        "message": "Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+      },
+      {
+        "file": "components/TrialExpiredPaywall.tsx",
+        "line": 45,
+        "col": 13,
+        "code": "TS2322",
+        "message": "Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+      },
+      {
+        "file": "postUserAuthentication/Workflow.ts",
+        "line": 20,
+        "col": 21,
+        "code": "TS2339",
+        "message": "Property 'isExistingUser' does not exist on type '{ domains: { kindeDomain: string; }; application: { clientId: string; }; } & { workflow: { trigger: WorkflowTrigger.PostAuthentication; }; user: { id: string; }; auth: { connectionId: string; isNewUserRecordCreated: boolean; }; }'."
+      },
+      {
+        "file": "postUserAuthentication/Workflow.ts",
+        "line": 33,
+        "col": 5,
+        "code": "TS2353",
+        "message": "Object literal may only specify known properties, and 'requestBody' does not exist in type 'Omit<KindeAPIRequest, \"method\">'."
+      }
+    ]
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "app/api/webhooks/kinde/route.ts",
+        "line": 2,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde/webhooks\"' has no exported member 'getKindeWebhookDecodedEvent'."
+      },
+      {
+        "file": "app/api/webhooks/kinde/route.ts",
+        "line": 20,
+        "col": 11,
+        "code": "TS2304",
+        "message": "Cannot find name 'db'."
+      },
+      {
+        "file": "app/dashboard/analytics/page.tsx",
+        "line": 3,
+        "col": 44,
+        "code": "TS2307",
+        "message": "Cannot find module '@/components/AdvancedAnalyticsDashboard' or its corresponding type declarations."
+      },
+      {
+        "file": "components/FeatureGate.tsx",
+        "line": 31,
+        "col": 15,
+        "code": "TS2322",
+        "message": "Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+      },
+      {
+        "file": "components/TrialBanner.tsx",
+        "line": 29,
+        "col": 9,
+        "code": "TS2322",
+        "message": "Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+      },
+      {
+        "file": "components/TrialExpiredPaywall.tsx",
+        "line": 45,
+        "col": 13,
+        "code": "TS2322",
+        "message": "Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+      },
+      {
+        "file": "postUserAuthentication/Workflow.ts",
+        "line": 20,
+        "col": 21,
+        "code": "TS2339",
+        "message": "Property 'isExistingUser' does not exist on type '{ domains: { kindeDomain: string; }; application: { clientId: string; }; } & { workflow: { trigger: WorkflowTrigger.PostAuthentication; }; user: { id: string; }; auth: { connectionId: string; isNewUserRecordCreated: boolean; }; }'."
+      },
+      {
+        "file": "postUserAuthentication/Workflow.ts",
+        "line": 33,
+        "col": 5,
+        "code": "TS2353",
+        "message": "Object literal may only specify known properties, and 'requestBody' does not exist in type 'Omit<KindeAPIRequest, \"method\">'."
+      }
+    ]
+  },
+  "updateBreaks": [],
+  "culprit": null,
+  "culprits": [],
+  "articleErrors": [
+    {
+      "kind": "type-error",
+      "block": 8,
+      "detail": "app/api/webhooks/kinde/route.ts:2 TS2305: Module '\"@kinde/webhooks\"' has no exported member 'getKindeWebhookDecodedEvent'."
+    },
+    {
+      "kind": "type-error",
+      "block": 0,
+      "detail": "postUserAuthentication/Workflow.ts:20 TS2339: Property 'isExistingUser' does not exist on type '{ domains: { kindeDomain: string; }; application: { clientId: string; }; } & { workflow: { trigger: WorkflowTrigger.PostAuthentication; }; user: { id: string; }; auth: { connectionId: string; isNewUserRecordCreated: boolean; }; }'."
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "lang": "ts",
+      "line": 120,
+      "mode": "file",
+      "path": "postUserAuthentication/Workflow.ts"
+    },
+    {
+      "index": 2,
+      "lang": "ts",
+      "line": 207,
+      "mode": "file",
+      "path": "hooks/useTrialStatus.ts"
+    },
+    {
+      "index": 3,
+      "lang": "tsx",
+      "line": 321,
+      "mode": "file",
+      "path": "components/TrialBanner.tsx"
+    },
+    {
+      "index": 4,
+      "lang": "tsx",
+      "line": 368,
+      "mode": "file",
+      "path": "components/TrialExpiredPaywall.tsx"
+    },
+    {
+      "index": 5,
+      "lang": "tsx",
+      "line": 433,
+      "mode": "file",
+      "path": "components/FeatureGate.tsx"
+    },
+    {
+      "index": 6,
+      "lang": "tsx",
+      "line": 485,
+      "mode": "parsed-nothing-to-check",
+      "path": "app/dashboard/layout.tsx"
+    },
+    {
+      "index": 7,
+      "lang": "tsx",
+      "line": 511,
+      "mode": "parsed-nothing-to-check",
+      "path": "app/dashboard/analytics/page.tsx"
+    },
+    {
+      "index": 8,
+      "lang": "ts",
+      "line": 544,
+      "mode": "file",
+      "path": "app/api/webhooks/kinde/route.ts"
+    },
+    {
+      "index": 9,
+      "lang": "ts",
+      "line": 589,
+      "mode": "parsed-nothing-to-check",
+      "path": "scripts/set-trial-date.ts"
+    },
+    {
+      "index": 11,
+      "lang": "ts",
+      "line": 663,
+      "mode": "parsed-nothing-to-check",
+      "path": "useTrialStatus.ts"
+    },
+    {
+      "index": 12,
+      "lang": "ts",
+      "line": 676,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-13.ts"
+    }
+  ],
+  "parsedNothingToCheck": [
+    {
+      "index": 6,
+      "lang": "tsx",
+      "line": 485
+    },
+    {
+      "index": 7,
+      "lang": "tsx",
+      "line": 511
+    },
+    {
+      "index": 9,
+      "lang": "ts",
+      "line": 589
+    },
+    {
+      "index": 11,
+      "lang": "ts",
+      "line": 663
+    },
+    {
+      "index": 12,
+      "lang": "ts",
+      "line": 676
+    }
+  ],
+  "bisectUntested": [],
+  "unplacedOther": [
+    {
+      "index": 1,
+      "lang": "json",
+      "line": 182
+    },
+    {
+      "index": 10,
+      "lang": "shell",
+      "line": 646
+    }
+  ],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 1,
+  "warnings": [],
+  "verdict": "article-error",
+  "reason": null,
+  "coverage": {
+    "checked": 6,
+    "total": 6
+  },
+  "seconds": 87.007,
+  "missingContext": [
+    {
+      "block": 8,
+      "detail": "app/api/webhooks/kinde/route.ts:2 TS2305: Module '\"@kinde/webhooks\"' has no exported member 'getKindeWebhookDecodedEvent'."
+    },
+    {
+      "block": 5,
+      "detail": "components/FeatureGate.tsx:31 TS2322: Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+    },
+    {
+      "block": 3,
+      "detail": "components/TrialBanner.tsx:29 TS2322: Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+    },
+    {
+      "block": 4,
+      "detail": "components/TrialExpiredPaywall.tsx:45 TS2322: Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+    },
+    {
+      "block": 0,
+      "detail": "postUserAuthentication/Workflow.ts:20 TS2339: Property 'isExistingUser' does not exist on type '{ domains: { kindeDomain: string; }; application: { clientId: string; }; } & { workflow: { trigger: WorkflowTrigger.PostAuthentication; }; user: { id: string; }; auth: { connectionId: string; isNewUserRecordCreated: boolean; }; }'."
+    },
+    {
+      "block": 0,
+      "detail": "postUserAuthentication/Workflow.ts:33 TS2353: Object literal may only specify known properties, and 'requestBody' does not exist in type 'Omit<KindeAPIRequest, \"method\">'."
+    },
+    {
+      "block": 8,
+      "detail": "app/api/webhooks/kinde/route.ts:20 TS2304: Cannot find name 'db'."
+    },
+    {
+      "block": 7,
+      "detail": "app/dashboard/analytics/page.tsx:3 TS2307: Cannot find module '@/components/AdvancedAnalyticsDashboard' or its corresponding type declarations."
+    }
+  ],
+  "typeDisagreements": [
+    {
+      "block": 5,
+      "detail": "components/FeatureGate.tsx:31 TS2322: Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+    },
+    {
+      "block": 3,
+      "detail": "components/TrialBanner.tsx:29 TS2322: Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+    },
+    {
+      "block": 4,
+      "detail": "components/TrialExpiredPaywall.tsx:45 TS2322: Type '{ planInterest: string; className: string; children: string; }' is not assignable to type 'IntrinsicAttributes & PropsType & AnchorHTMLAttributes<HTMLAnchorElement>'."
+    },
+    {
+      "block": 0,
+      "detail": "postUserAuthentication/Workflow.ts:33 TS2353: Object literal may only specify known properties, and 'requestBody' does not exist in type 'Omit<KindeAPIRequest, \"method\">'."
+    }
+  ]
+}

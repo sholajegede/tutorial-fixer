@@ -1,7 +1,7 @@
-node_modules/
-reports/
-fixed/
-.work/
+/node_modules/
+/reports/
+/fixed/
+/.work/
 .env
 CLAUDE.md
 AGENTS.md

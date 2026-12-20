@@ -1,0 +1,166 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/how-kinde-billing-actually-works-8fc",
+  "title": "How Kinde Billing Actually Works",
+  "slug": "how-kinde-billing-actually-works-8fc",
+  "username": "sholajegede",
+  "publishedAt": "2025-07-20T22:57:08Z",
+  "checkedAt": "2026-12-19T21:24:13.004Z",
+  "packages": [
+    {
+      "name": "@kinde-oss/kinde-auth-react",
+      "then": "5.5.0",
+      "now": "5.14.0",
+      "changed": true
+    },
+    {
+      "name": "react",
+      "then": "19.1.0",
+      "now": "19.3.1",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "24.0.15",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.1.0",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.1.8",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.1.6",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 1,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+      },
+      {
+        "file": "snippets/snippet-2.tsx",
+        "line": 3,
+        "col": 24,
+        "code": "TS2307",
+        "message": "Cannot find module '@/components/page-loader' or its corresponding type declarations."
+      },
+      {
+        "file": "snippets/snippet-2.tsx",
+        "line": 16,
+        "col": 26,
+        "code": "TS2339",
+        "message": "Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+      }
+    ]
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 1,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+      },
+      {
+        "file": "snippets/snippet-2.tsx",
+        "line": 3,
+        "col": 24,
+        "code": "TS2307",
+        "message": "Cannot find module '@/components/page-loader' or its corresponding type declarations."
+      },
+      {
+        "file": "snippets/snippet-2.tsx",
+        "line": 16,
+        "col": 26,
+        "code": "TS2339",
+        "message": "Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+      }
+    ]
+  },
+  "updateBreaks": [],
+  "culprit": null,
+  "culprits": [],
+  "articleErrors": [
+    {
+      "kind": "type-error",
+      "block": 0,
+      "detail": "snippets/snippet-1.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+    },
+    {
+      "kind": "type-error",
+      "block": 1,
+      "detail": "snippets/snippet-2.tsx:16 TS2339: Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "lang": "tsx",
+      "line": 82,
+      "mode": "snippet",
+      "path": "snippets/snippet-1.tsx"
+    },
+    {
+      "index": 1,
+      "lang": "tsx",
+      "line": 96,
+      "mode": "snippet",
+      "path": "snippets/snippet-2.tsx"
+    }
+  ],
+  "parsedNothingToCheck": [],
+  "bisectUntested": [],
+  "unplacedOther": [],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 0,
+  "warnings": [],
+  "verdict": "article-error",
+  "reason": null,
+  "coverage": {
+    "checked": 2,
+    "total": 2
+  },
+  "seconds": 114.537,
+  "missingContext": [
+    {
+      "block": 0,
+      "detail": "snippets/snippet-1.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+    },
+    {
+      "block": 1,
+      "detail": "snippets/snippet-2.tsx:16 TS2339: Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+    },
+    {
+      "block": 1,
+      "detail": "snippets/snippet-2.tsx:3 TS2307: Cannot find module '@/components/page-loader' or its corresponding type declarations."
+    }
+  ],
+  "typeDisagreements": []
+}

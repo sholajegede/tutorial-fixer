@@ -1,4 +1,4 @@
-import { appendFileSync, mkdirSync, rmSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, type Dirent } from 'node:fs';
 import { join } from 'node:path';
 import { fetchArticle, type ArticleInfo } from './devApi';
 import { analyzeArticle, isCodeBlock } from './analyze';
@@ -18,7 +18,7 @@ const INSTALL_SCRIPT = 'npm install --ignore-scripts --no-audit --no-fund --logl
 const TYPECHECK_SCRIPT = './node_modules/.bin/tsc --noEmit --pretty false';
 
 // Bump when pipeline behaviour changes, so fix can tell stale reports apart.
-export const PIPELINE_VERSION = 4;
+export const PIPELINE_VERSION = 5;
 
 export interface RunCheckOptions {
   article?: ArticleInfo;
@@ -112,6 +112,7 @@ export interface CheckReport {
   culprit: string | null;
   culprits: string[];
   articleErrors: ArticleError[];
+  typeDisagreements: Array<{ block: number | null; detail: string }>;
   missingContext: Array<{ block: number | null; detail: string }>;
   blocks: BlockStatus[];
   parsedNothingToCheck: Array<{ index: number; lang: Lang; line: number }>;
@@ -121,6 +122,78 @@ export interface CheckReport {
   unsupportedBlocks: number;
   warnings: string[];
   seconds: number;
+}
+
+// Is `name` present in the article packages' own JavaScript? A missing field
+// that still exists in the package's JS is only a gap in its type
+// declarations, not a broken tutorial. Returns null when nothing could be read.
+export function nameInPackageJs(nodeModulesDir: string, pkgNames: string[], name: string): boolean | null {
+  const re = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
+  let files = 0;
+  let found = false;
+  const walk = (dir: string, depth: number) => {
+    if (found || files >= 150 || depth > 5) return;
+    let entries: Dirent[];
+    try {
+      entries = readdirSync(dir, { withFileTypes: true }) as unknown as Dirent[];
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (found || files >= 150) return;
+      if (e.name === 'node_modules') continue;
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p, depth + 1);
+      else if (/\.(?:js|mjs|cjs)$/.test(e.name)) {
+        files++;
+        try {
+          if (statSync(p).size > 2_000_000) continue;
+          if (re.test(readFileSync(p, 'utf8'))) found = true;
+        } catch {
+          // unreadable file — skip
+        }
+      }
+    }
+  };
+  for (const p of pkgNames) walk(join(nodeModulesDir, ...p.split('/')), 0);
+  if (files === 0) return null;
+  return found;
+}
+
+// Type names declared in the article packages' own .d.ts files. An error that
+// names one of these (e.g. "does not exist on type 'KindeContextProps'")
+// involves the package even when the message never spells its name.
+export function collectPackageTypeNames(nodeModulesDir: string, pkgNames: string[]): Set<string> {
+  const names = new Set<string>();
+  const declRe = /(?:interface|type|class|enum)\s+([A-Za-z_$][\w$]*)/g;
+  let files = 0;
+  const walk = (dir: string, depth: number) => {
+    if (files >= 80 || depth > 5) return;
+    let entries: Dirent[];
+    try {
+      entries = readdirSync(dir, { withFileTypes: true }) as unknown as Dirent[];
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (files >= 80) return;
+      if (e.name === 'node_modules') continue;
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p, depth + 1);
+      else if (/\.d\.[cm]?ts$/.test(e.name)) {
+        files++;
+        try {
+          const content = readFileSync(p, 'utf8');
+          if (content.length > 1_500_000) continue;
+          for (const m of content.matchAll(declRe)) names.add(m[1]!);
+        } catch {
+          // unreadable file — skip
+        }
+      }
+    }
+  };
+  for (const p of pkgNames) walk(join(nodeModulesDir, ...p.split('/')), 0);
+  return names;
 }
 
 function tail(text: string, n = 2000): string {
@@ -157,6 +230,7 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
     culprit: null as string | null,
     culprits: [] as string[],
     articleErrors,
+    typeDisagreements: [] as CheckReport['typeDisagreements'],
     missingContext: [] as CheckReport['missingContext'],
     blocks: [] as BlockStatus[],
     parsedNothingToCheck: [] as CheckReport['parsedNothingToCheck'],
@@ -503,12 +577,17 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
     }
     base.updateBreaks = updateBreaks;
 
+    const nowModules = join(workRoot, 'now', 'node_modules');
+    const pkgTypeNames = collectPackageTypeNames(nowModules, pkgNames);
+    const ctx = { pkgTypeNames, nameInPackageJs: (n: string) => nameInPackageJs(nowModules, pkgNames, n) };
     for (const e of diff.articleErrors) {
-      const cls = classifyTscError(e, { pkgNames, bindings }, infraSet);
+      const cls = classifyTscError(e, { pkgNames, bindings }, infraSet, ctx);
       const detail = `${e.file}${e.line ? `:${e.line}` : ''} ${e.code}: ${e.message}`;
       const block = fileBlock.get(e.file) ?? null;
       if (cls === 'article-error') {
         articleErrors.push({ kind: 'type-error', block, detail });
+      } else if (cls === 'type-disagreement') {
+        base.typeDisagreements.push({ block, detail });
       } else {
         base.missingContext.push({ block, detail });
       }

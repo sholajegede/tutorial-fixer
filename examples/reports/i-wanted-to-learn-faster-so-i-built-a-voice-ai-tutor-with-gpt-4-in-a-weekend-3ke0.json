@@ -1,0 +1,422 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/i-wanted-to-learn-faster-so-i-built-a-voice-ai-tutor-with-gpt-4-in-a-weekend-3ke0",
+  "title": "I Wanted to Learn Faster, So I Built a Voice AI Tutor with GPT-4 in a Weekend",
+  "slug": "i-wanted-to-learn-faster-so-i-built-a-voice-ai-tutor-with-gpt-4-in-a-weekend-3ke0",
+  "username": "sholajegede",
+  "publishedAt": "2025-07-31T15:52:35Z",
+  "checkedAt": "2026-12-19T21:22:55.011Z",
+  "packages": [
+    {
+      "name": "next",
+      "then": "15.4.5",
+      "now": "16.5.3",
+      "changed": true
+    },
+    {
+      "name": "lottie-react",
+      "then": "2.4.1",
+      "now": "3.1.2",
+      "changed": true
+    },
+    {
+      "name": "@vapi-ai/web",
+      "then": "2.3.8",
+      "now": "3.1.1",
+      "changed": true
+    },
+    {
+      "name": "clsx",
+      "then": "2.1.1",
+      "now": "2.1.1",
+      "changed": false
+    },
+    {
+      "name": "tailwind-merge",
+      "then": "3.3.1",
+      "now": "3.7.3",
+      "changed": true
+    },
+    {
+      "name": "react",
+      "then": "19.1.1",
+      "now": "19.3.1",
+      "changed": true
+    },
+    {
+      "name": "convex",
+      "then": "1.25.4",
+      "now": "1.52.0",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "24.1.0",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.1.1",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.1.9",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.1.7",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "app/page.tsx",
+        "line": 4,
+        "col": 55,
+        "code": "TS2307",
+        "message": "Cannot find module '@/lib/utils' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 5,
+        "col": 20,
+        "code": "TS2307",
+        "message": "Cannot find module '@/lib/vapi.sdk' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 10,
+        "col": 21,
+        "code": "TS2307",
+        "message": "Cannot find module '@/convex/_generated/api' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 11,
+        "col": 20,
+        "code": "TS2307",
+        "message": "Cannot find module '@/convex/_generated/dataModel' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 34,
+        "col": 46,
+        "code": "TS2304",
+        "message": "Cannot find name 'SavedMessage'."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 55,
+        "col": 37,
+        "code": "TS2304",
+        "message": "Cannot find name 'Message'."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 99,
+        "col": 9,
+        "code": "TS2578",
+        "message": "Unused '@ts-expect-error' directive."
+      },
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 3,
+        "col": 8,
+        "code": "TS2882",
+        "message": "Cannot find module or type declarations for side-effect import of './globals.css'."
+      },
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 17,
+        "col": 4,
+        "code": "TS2315",
+        "message": "Type 'Readonly' is not generic."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 3,
+        "col": 40,
+        "code": "TS2307",
+        "message": "Cannot find module '@/constants' or its corresponding type declarations."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 56,
+        "col": 5,
+        "code": "TS2322",
+        "message": "Type 'undefined[]' is not assignable to type '\"conversation-update\" | \"function-call\" | \"function-call-result\" | \"hang\" | \"language-changed\" | \"metadata\" | \"model-output\" | \"speech-update\" | \"status-update\" | \"tool-calls\" | ... 6 more ... | \"workflow.node.started\"'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 57,
+        "col": 5,
+        "code": "TS2322",
+        "message": "Type 'undefined[]' is not assignable to type '\"conversation-update\" | \"end-of-call-report\" | \"function-call\" | \"hang\" | \"language-change-detected\" | \"language-changed\" | \"model-output\" | \"phone-call-control\" | \"speech-update\" | ... 7 more ... | \"voice-input\"'."
+      }
+    ]
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "app/page.tsx",
+        "line": 4,
+        "col": 55,
+        "code": "TS2307",
+        "message": "Cannot find module '@/lib/utils' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 5,
+        "col": 20,
+        "code": "TS2307",
+        "message": "Cannot find module '@/lib/vapi.sdk' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 7,
+        "col": 8,
+        "code": "TS2613",
+        "message": "Module '\"/project/node_modules/lottie-react/build/index\"' has no default export. Did you mean to use 'import { Lottie } from \"/project/node_modules/lottie-react/build/index\"' instead?"
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 7,
+        "col": 17,
+        "code": "TS2305",
+        "message": "Module '\"lottie-react\"' has no exported member 'LottieRefCurrentProps'."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 10,
+        "col": 21,
+        "code": "TS2307",
+        "message": "Cannot find module '@/convex/_generated/api' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 11,
+        "col": 20,
+        "code": "TS2307",
+        "message": "Cannot find module '@/convex/_generated/dataModel' or its corresponding type declarations."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 34,
+        "col": 46,
+        "code": "TS2304",
+        "message": "Cannot find name 'SavedMessage'."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 55,
+        "col": 37,
+        "code": "TS2304",
+        "message": "Cannot find name 'Message'."
+      },
+      {
+        "file": "app/page.tsx",
+        "line": 99,
+        "col": 9,
+        "code": "TS2578",
+        "message": "Unused '@ts-expect-error' directive."
+      },
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 17,
+        "col": 4,
+        "code": "TS2315",
+        "message": "Type 'Readonly' is not generic."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 3,
+        "col": 40,
+        "code": "TS2307",
+        "message": "Cannot find module '@/constants' or its corresponding type declarations."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 56,
+        "col": 5,
+        "code": "TS2322",
+        "message": "Type 'undefined[]' is not assignable to type '\"assistant.speechStarted\" | \"assistant.started\" | \"conversation-update\" | \"function-call\" | \"function-call-result\" | \"hang\" | \"language-changed\" | \"metadata\" | \"model-output\" | ... 9 more ... | \"workflow.node.started\"'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 57,
+        "col": 5,
+        "code": "TS2322",
+        "message": "Type 'undefined[]' is not assignable to type '\"assistant.speechStarted\" | \"assistant.started\" | \"call.artifact.upload\" | \"call.delete.failed\" | \"call.deleted\" | \"chat.created\" | \"chat.deleted\" | \"conversation-update\" | ... 19 more ... | \"voice-input\"'."
+      }
+    ]
+  },
+  "updateBreaks": [
+    {
+      "block": 7,
+      "file": "app/page.tsx",
+      "line": 7,
+      "col": 8,
+      "code": "TS2613",
+      "message": "Module '\"/project/node_modules/lottie-react/build/index\"' has no default export. Did you mean to use 'import { Lottie } from \"/project/node_modules/lottie-react/build/index\"' instead?",
+      "pkg": "lottie-react",
+      "thenVersion": "2.4.1",
+      "nowVersion": "3.1.2"
+    },
+    {
+      "block": 7,
+      "file": "app/page.tsx",
+      "line": 7,
+      "col": 17,
+      "code": "TS2305",
+      "message": "Module '\"lottie-react\"' has no exported member 'LottieRefCurrentProps'.",
+      "pkg": "lottie-react",
+      "thenVersion": "2.4.1",
+      "nowVersion": "3.1.2"
+    }
+  ],
+  "culprit": "lottie-react",
+  "culprits": [
+    "lottie-react"
+  ],
+  "articleErrors": [],
+  "blocks": [
+    {
+      "index": 0,
+      "lang": "tsx",
+      "line": 88,
+      "mode": "snippet",
+      "path": "snippets/snippet-1.tsx"
+    },
+    {
+      "index": 2,
+      "lang": "tsx",
+      "line": 126,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-3.tsx"
+    },
+    {
+      "index": 5,
+      "lang": "tsx",
+      "line": 220,
+      "mode": "snippet",
+      "path": "snippets/snippet-6.tsx"
+    },
+    {
+      "index": 6,
+      "lang": "tsx",
+      "line": 230,
+      "mode": "snippet",
+      "path": "snippets/snippet-7.tsx"
+    },
+    {
+      "index": 7,
+      "lang": "tsx",
+      "line": 298,
+      "mode": "file",
+      "path": "app/page.tsx"
+    }
+  ],
+  "parsedNothingToCheck": [
+    {
+      "index": 2,
+      "lang": "tsx",
+      "line": 126
+    }
+  ],
+  "bisectUntested": [],
+  "unplacedOther": [
+    {
+      "index": 3,
+      "lang": "shell",
+      "line": 204
+    },
+    {
+      "index": 4,
+      "lang": "shell",
+      "line": 210
+    },
+    {
+      "index": 8,
+      "lang": "shell",
+      "line": 526
+    }
+  ],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 2,
+  "warnings": [],
+  "verdict": "broken-by-updates",
+  "reason": null,
+  "coverage": {
+    "checked": 4,
+    "total": 4
+  },
+  "seconds": 165.602,
+  "missingContext": [
+    {
+      "block": 7,
+      "detail": "app/page.tsx:4 TS2307: Cannot find module '@/lib/utils' or its corresponding type declarations."
+    },
+    {
+      "block": 7,
+      "detail": "app/page.tsx:5 TS2307: Cannot find module '@/lib/vapi.sdk' or its corresponding type declarations."
+    },
+    {
+      "block": 7,
+      "detail": "app/page.tsx:10 TS2307: Cannot find module '@/convex/_generated/api' or its corresponding type declarations."
+    },
+    {
+      "block": 7,
+      "detail": "app/page.tsx:11 TS2307: Cannot find module '@/convex/_generated/dataModel' or its corresponding type declarations."
+    },
+    {
+      "block": 7,
+      "detail": "app/page.tsx:34 TS2304: Cannot find name 'SavedMessage'."
+    },
+    {
+      "block": 7,
+      "detail": "app/page.tsx:55 TS2304: Cannot find name 'Message'."
+    },
+    {
+      "block": 7,
+      "detail": "app/page.tsx:99 TS2578: Unused '@ts-expect-error' directive."
+    },
+    {
+      "block": 0,
+      "detail": "snippets/snippet-1.tsx:17 TS2315: Type 'Readonly' is not generic."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:3 TS2307: Cannot find module '@/constants' or its corresponding type declarations."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:56 TS2322: Type 'undefined[]' is not assignable to type '\"assistant.speechStarted\" | \"assistant.started\" | \"conversation-update\" | \"function-call\" | \"function-call-result\" | \"hang\" | \"language-changed\" | \"metadata\" | \"model-output\" | ... 9 more ... | \"workflow.node.started\"'."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:57 TS2322: Type 'undefined[]' is not assignable to type '\"assistant.speechStarted\" | \"assistant.started\" | \"call.artifact.upload\" | \"call.delete.failed\" | \"call.deleted\" | \"chat.created\" | \"chat.deleted\" | \"conversation-update\" | ... 19 more ... | \"voice-input\"'."
+    },
+    {
+      "block": 0,
+      "detail": "snippets/snippet-1.tsx:3 TS2882: Cannot find module or type declarations for side-effect import of './globals.css'."
+    }
+  ],
+  "typeDisagreements": []
+}

@@ -1,0 +1,479 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/from-side-project-to-paid-saas-adding-subscriptions-usage-tiers-to-an-ai-app-1ml4",
+  "title": "From Side Project to Paid SaaS, Adding Subscriptions & Usage Tiers to my AI App",
+  "slug": "from-side-project-to-paid-saas-adding-subscriptions-usage-tiers-to-an-ai-app-1ml4",
+  "username": "sholajegede",
+  "publishedAt": "2025-07-31T18:24:02Z",
+  "checkedAt": "2026-12-19T21:20:37.162Z",
+  "packages": [
+    {
+      "name": "@kinde-oss/kinde-auth-nextjs",
+      "then": "2.8.6",
+      "now": "2.13.3",
+      "changed": true
+    },
+    {
+      "name": "@kinde-oss/kinde-auth-react",
+      "then": "5.6.0",
+      "now": "5.14.0",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "24.1.0",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react",
+      "then": "19.1.1",
+      "now": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.1.1",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.1.9",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.1.7",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 9,
+        "col": 17,
+        "code": "TS2339",
+        "message": "Property 'user_metadata' does not exist on type 'KindeUser<Record<string, any>>'."
+      },
+      {
+        "file": "snippets/snippet-3.tsx",
+        "line": 1,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 7,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 8,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 9,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 10,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-5.tsx",
+        "line": 6,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-5.tsx",
+        "line": 7,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 9,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 10,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 11,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 12,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 13,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 14,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 7,
+        "col": 1,
+        "code": "TS1375",
+        "message": "'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 12,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 13,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      }
+    ]
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "snippets/snippet-1.tsx",
+        "line": 9,
+        "col": 17,
+        "code": "TS2339",
+        "message": "Property 'user_metadata' does not exist on type 'KindeUser<Record<string, any>>'."
+      },
+      {
+        "file": "snippets/snippet-3.tsx",
+        "line": 1,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 7,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 8,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 9,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-4.tsx",
+        "line": 10,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-5.tsx",
+        "line": 6,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-5.tsx",
+        "line": 7,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 9,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 10,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'Link'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 11,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 12,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'div'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 13,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-6.tsx",
+        "line": 14,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 7,
+        "col": 1,
+        "code": "TS1375",
+        "message": "'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 12,
+        "col": 15,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 13,
+        "col": 6,
+        "code": "TS2451",
+        "message": "Cannot redeclare block-scoped variable 'user'."
+      }
+    ]
+  },
+  "updateBreaks": [],
+  "culprit": null,
+  "culprits": [],
+  "articleErrors": [
+    {
+      "kind": "type-error",
+      "block": 0,
+      "detail": "snippets/snippet-1.tsx:9 TS2339: Property 'user_metadata' does not exist on type 'KindeUser<Record<string, any>>'."
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "lang": "tsx",
+      "line": 63,
+      "mode": "snippet",
+      "path": "snippets/snippet-1.tsx"
+    },
+    {
+      "index": 1,
+      "lang": "tsx",
+      "line": 84,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-2.tsx"
+    },
+    {
+      "index": 2,
+      "lang": "tsx",
+      "line": 113,
+      "mode": "snippet",
+      "path": "snippets/snippet-3.tsx"
+    },
+    {
+      "index": 3,
+      "lang": "tsx",
+      "line": 139,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-4.tsx"
+    },
+    {
+      "index": 4,
+      "lang": "tsx",
+      "line": 165,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-5.tsx"
+    },
+    {
+      "index": 5,
+      "lang": "tsx",
+      "line": 173,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-6.tsx"
+    },
+    {
+      "index": 6,
+      "lang": "tsx",
+      "line": 190,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-7.tsx"
+    }
+  ],
+  "parsedNothingToCheck": [
+    {
+      "index": 1,
+      "lang": "tsx",
+      "line": 84
+    },
+    {
+      "index": 3,
+      "lang": "tsx",
+      "line": 139
+    },
+    {
+      "index": 4,
+      "lang": "tsx",
+      "line": 165
+    },
+    {
+      "index": 5,
+      "lang": "tsx",
+      "line": 173
+    },
+    {
+      "index": 6,
+      "lang": "tsx",
+      "line": 190
+    }
+  ],
+  "bisectUntested": [],
+  "unplacedOther": [],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 0,
+  "warnings": [],
+  "verdict": "article-error",
+  "reason": null,
+  "coverage": {
+    "checked": 2,
+    "total": 2
+  },
+  "seconds": 137.842,
+  "missingContext": [
+    {
+      "block": 0,
+      "detail": "snippets/snippet-1.tsx:9 TS2339: Property 'user_metadata' does not exist on type 'KindeUser<Record<string, any>>'."
+    },
+    {
+      "block": 2,
+      "detail": "snippets/snippet-3.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+    },
+    {
+      "block": 3,
+      "detail": "snippets/snippet-4.tsx:7 TS2451: Cannot redeclare block-scoped variable 'Link'."
+    },
+    {
+      "block": 3,
+      "detail": "snippets/snippet-4.tsx:8 TS2451: Cannot redeclare block-scoped variable 'Link'."
+    },
+    {
+      "block": 3,
+      "detail": "snippets/snippet-4.tsx:9 TS2451: Cannot redeclare block-scoped variable 'div'."
+    },
+    {
+      "block": 3,
+      "detail": "snippets/snippet-4.tsx:10 TS2451: Cannot redeclare block-scoped variable 'div'."
+    },
+    {
+      "block": 4,
+      "detail": "snippets/snippet-5.tsx:6 TS2451: Cannot redeclare block-scoped variable 'user'."
+    },
+    {
+      "block": 4,
+      "detail": "snippets/snippet-5.tsx:7 TS2451: Cannot redeclare block-scoped variable 'user'."
+    },
+    {
+      "block": 5,
+      "detail": "snippets/snippet-6.tsx:9 TS2451: Cannot redeclare block-scoped variable 'Link'."
+    },
+    {
+      "block": 5,
+      "detail": "snippets/snippet-6.tsx:10 TS2451: Cannot redeclare block-scoped variable 'Link'."
+    },
+    {
+      "block": 5,
+      "detail": "snippets/snippet-6.tsx:11 TS2451: Cannot redeclare block-scoped variable 'div'."
+    },
+    {
+      "block": 5,
+      "detail": "snippets/snippet-6.tsx:12 TS2451: Cannot redeclare block-scoped variable 'div'."
+    },
+    {
+      "block": 5,
+      "detail": "snippets/snippet-6.tsx:13 TS2451: Cannot redeclare block-scoped variable 'user'."
+    },
+    {
+      "block": 5,
+      "detail": "snippets/snippet-6.tsx:14 TS2451: Cannot redeclare block-scoped variable 'user'."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:7 TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:12 TS2451: Cannot redeclare block-scoped variable 'user'."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:13 TS2451: Cannot redeclare block-scoped variable 'user'."
+    }
+  ],
+  "typeDisagreements": []
+}

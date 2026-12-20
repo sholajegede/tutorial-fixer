@@ -8,6 +8,7 @@ import { substituteBlock } from './substitute';
 import { relevantTypeExcerpts, symbolsFromErrors, type DtsFile } from './typeContext';
 import { FireworksModel } from './model';
 import { loadEnv } from './env';
+import { collectPkgNames, rankClosest, missingNamesFromErrors, deprecatedChoiceViolation, type RankedName } from './pkgNames';
 import { errorKey } from './compare';
 import type { TscError } from './tsc';
 import type { PkgVersionPlan } from './check';
@@ -23,6 +24,7 @@ export interface FixableBlock {
   versions: string[];
   note: string | null;
   typeContext?: string;
+  suggestions?: RankedName[];
 }
 
 export interface RepairAttemptModel {
@@ -101,6 +103,16 @@ export async function runFixes(
         outcome.reason = `rejected: ${violations.map((v) => v.rule).join(', ')}`;
         outcome.feedbackLog.push(outcome.reason);
         continue;
+      }
+
+      if (block.suggestions && block.suggestions.length > 0) {
+        const depViolation = deprecatedChoiceViolation(block.code, response.fixedCode, block.suggestions);
+        if (depViolation) {
+          feedback = [`Your previous fix was rejected: ${depViolation}. Try again using the closest non-deprecated name.`];
+          outcome.reason = 'rejected: deprecated-name';
+          outcome.feedbackLog.push(outcome.reason);
+          continue;
+        }
       }
 
       const sub = substituteBlock(markdown, block.index, response.fixedCode);
@@ -196,7 +208,7 @@ export function collectFixables(bodyMarkdown: string, report: CheckReport): Fixa
   return fixables;
 }
 
-function collectDtsFiles(pkgDir: string, maxFiles = 60): DtsFile[] {
+export function collectDtsFiles(pkgDir: string, maxFiles = 60): DtsFile[] {
   const out: DtsFile[] = [];
   if (!existsSync(pkgDir)) return out;
   const walk = (dir: string, depth: number) => {
@@ -345,6 +357,14 @@ export class TutorialRepairModel implements FixModel {
       ...(b.versions.length > 0 ? b.versions.map((v) => `- ${v}`) : ['- (none changed)']),
     ];
     if (b.note) parts.push('', `Note: ${b.note}`);
+    if (b.suggestions && b.suggestions.length > 0) {
+      parts.push(
+        '',
+        'Real names in the installed package, closest first (deprecated ones marked):',
+        ...b.suggestions.map((s) => `- ${s.name}${s.deprecated ? ' (deprecated)' : ''}`),
+        'Use the closest name that is not deprecated; never use a deprecated name when a non-deprecated one is at least as close.',
+      );
+    }
     if (b.typeContext) parts.push('', 'Relevant type declarations from the installed current package:', '--- TYPES START ---', b.typeContext, '--- TYPES END ---');
     if (req.previousFeedback?.length) parts.push('', 'Feedback on your previous attempt:', ...req.previousFeedback.map((f) => `- ${f}`));
 
@@ -399,6 +419,23 @@ export async function runFix(url: string): Promise<FixReportFile> {
   const nowDir = join(process.cwd(), '.work', article.slug, 'now');
   for (const f of fixables) {
     f.typeContext = typeContextForBlock(report, f.errors, nowDir);
+    const missing = missingNamesFromErrors(f.errors);
+    if (missing.length > 0) {
+      const files = report.packages.flatMap((p) => collectDtsFiles(join(nowDir, 'node_modules', ...p.name.split('/'))));
+      const info = collectPkgNames(files);
+      const seen = new Set<string>();
+      const suggestions: RankedName[] = [];
+      for (const mm of missing) {
+        const pool = mm.kind === 'export' ? info.exports : new Map([...info.members, ...info.exports]);
+        for (const r of rankClosest(mm.name, pool, 10)) {
+          if (!seen.has(r.name)) {
+            seen.add(r.name);
+            suggestions.push(r);
+          }
+        }
+      }
+      if (suggestions.length > 0) f.suggestions = suggestions;
+    }
   }
 
   const { markdown, outcomes } = await runFixes(article.bodyMarkdown, fixables, {

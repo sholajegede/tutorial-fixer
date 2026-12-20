@@ -1,0 +1,193 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md",
+  "title": "Add Billing to Your SaaS in Under 10 Minutes (With Kinde)",
+  "slug": "add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md",
+  "username": "sholajegede",
+  "publishedAt": "2025-07-20T22:28:46Z",
+  "checkedAt": "2026-12-19T21:25:40.623Z",
+  "packages": [
+    {
+      "name": "@kinde-oss/kinde-auth-react",
+      "then": "5.5.0",
+      "now": "5.14.0",
+      "changed": true
+    },
+    {
+      "name": "react",
+      "then": "19.1.0",
+      "now": "19.3.1",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "24.0.15",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.1.0",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.1.8",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.1.6",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "snippets/snippet-5.tsx",
+        "line": 3,
+        "col": 9,
+        "code": "TS2339",
+        "message": "Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 1,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+      }
+    ]
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": false,
+    "errors": [
+      {
+        "file": "snippets/snippet-5.tsx",
+        "line": 3,
+        "col": 9,
+        "code": "TS2339",
+        "message": "Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+      },
+      {
+        "file": "snippets/snippet-7.tsx",
+        "line": 1,
+        "col": 10,
+        "code": "TS2305",
+        "message": "Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+      }
+    ]
+  },
+  "updateBreaks": [],
+  "culprit": null,
+  "culprits": [],
+  "articleErrors": [
+    {
+      "kind": "unknown-package",
+      "block": null,
+      "detail": "Unknown npm package \"@kinde-oss/kinde-auth-reac\" (referenced by the article)"
+    },
+    {
+      "kind": "type-error",
+      "block": 4,
+      "detail": "snippets/snippet-5.tsx:3 TS2339: Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+    },
+    {
+      "kind": "type-error",
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+    }
+  ],
+  "blocks": [
+    {
+      "index": 1,
+      "lang": "jsx",
+      "line": 158,
+      "mode": "snippet",
+      "path": "snippets/snippet-2.tsx"
+    },
+    {
+      "index": 2,
+      "lang": "jsx",
+      "line": 179,
+      "mode": "snippet",
+      "path": "snippets/snippet-3.tsx"
+    },
+    {
+      "index": 3,
+      "lang": "jsx",
+      "line": 188,
+      "mode": "snippet",
+      "path": "snippets/snippet-4.tsx"
+    },
+    {
+      "index": 4,
+      "lang": "jsx",
+      "line": 200,
+      "mode": "snippet",
+      "path": "snippets/snippet-5.tsx"
+    },
+    {
+      "index": 5,
+      "lang": "jsx",
+      "line": 224,
+      "mode": "parsed-nothing-to-check",
+      "path": "snippets/snippet-6.tsx"
+    },
+    {
+      "index": 6,
+      "lang": "jsx",
+      "line": 235,
+      "mode": "snippet",
+      "path": "snippets/snippet-7.tsx"
+    }
+  ],
+  "parsedNothingToCheck": [
+    {
+      "index": 5,
+      "lang": "jsx",
+      "line": 224
+    }
+  ],
+  "bisectUntested": [],
+  "unplacedOther": [
+    {
+      "index": 0,
+      "lang": "shell",
+      "line": 152
+    }
+  ],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 0,
+  "warnings": [],
+  "verdict": "article-error",
+  "reason": null,
+  "coverage": {
+    "checked": 5,
+    "total": 5
+  },
+  "seconds": 26.97,
+  "missingContext": [
+    {
+      "block": 4,
+      "detail": "snippets/snippet-5.tsx:3 TS2339: Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
+    },
+    {
+      "block": 6,
+      "detail": "snippets/snippet-7.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
+    }
+  ],
+  "typeDisagreements": []
+}

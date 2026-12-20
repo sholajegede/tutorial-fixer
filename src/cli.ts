@@ -2,6 +2,7 @@ import { runCheck } from './check';
 import { runBatch, runUrlsBatch } from './batch';
 import { printSummary } from './report';
 import { runFix, printFixSummary } from './fix';
+import { buildSite } from './site';
 import { AppError } from './errors';
 
 const [command, arg] = process.argv.slice(2);
@@ -12,6 +13,7 @@ const usage = (): never => {
   console.error('  npx tsx src/cli.ts batch <dev.to username>');
   console.error('  npx tsx src/cli.ts batch --urls <file with one dev.to article URL per line>');
   console.error('  npx tsx src/cli.ts fix <dev.to article URL>');
+  console.error('  npx tsx src/cli.ts site');
   process.exit(2);
 };
 
@@ -27,6 +29,13 @@ try {
   } else if (command === 'fix' && arg) {
     const fixReport = await runFix(arg);
     printFixSummary(fixReport);
+  } else if (command === 'site') {
+    const { siteDir, model } = buildSite();
+    const s = model.stats;
+    console.log(`site: ${siteDir}/index.html`);
+    console.log(
+      `numbers: scanned ${s.myScanned}, tested ${s.myTested}, problems ${s.myWithProblems}, older checked ${s.olderChecked}, older broken ${s.olderBroken}, repaired ${s.blocksRepaired}, left for human ${s.blocksLeftHuman}`,
+    );
   } else {
     usage();
   }

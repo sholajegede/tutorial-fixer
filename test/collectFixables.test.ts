@@ -47,6 +47,7 @@ function report(partial: Partial<CheckReport>): CheckReport {
     culprit: null,
     culprits: [],
     articleErrors: [],
+    typeDisagreements: [],
     missingContext: [],
     blocks: [],
     parsedNothingToCheck: [],

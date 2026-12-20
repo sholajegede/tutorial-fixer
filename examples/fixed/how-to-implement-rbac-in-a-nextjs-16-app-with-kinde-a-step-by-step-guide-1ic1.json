@@ -1,0 +1,26 @@
+{
+  "url": "https://dev.to/sholajegede/how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1",
+  "slug": "how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1",
+  "title": "How to Implement RBAC in a Next.js 16 App With Kinde: A Step-by-Step Guide",
+  "publishedAt": "2026-04-14T10:35:04Z",
+  "fixedAt": "2026-12-19T21:58:31.684Z",
+  "model": "deepseek-v4p1-flash-1214-ultrafast",
+  "found": 1,
+  "fixed": 1,
+  "needsHuman": 0,
+  "seconds": 128.349,
+  "blocks": [
+    {
+      "index": 4,
+      "status": "fixed",
+      "before": "// layout.ts\nimport type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"My RBAC App\",\n  description: \"Built with Next.js 16 and Kinde\",\n};\n\nexport default function RootLayout({\n  children,\n}: Readonly<{\n  children: React.ReactNode;\n}>) {\n  return (\n    <html\n      lang=\"en\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}",
+      "after": "// layout.tsx\nimport type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"My RBAC App\",\n  description: \"Built with Next.js 16 and Kinde\",\n};\n\nexport default function RootLayout({\n  children,\n}: Readonly<{\n  children: React.ReactNode;\n}>) {\n  return (\n    <html\n      lang=\"en\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+      "reason": "The file contains JSX so it must be named layout.tsx, as noted in the first-line comment.",
+      "attempts": 1,
+      "feedbackLog": [],
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "tokens": 3913,
+      "seconds": 125.981
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "url": "https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md",
+  "slug": "add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md",
+  "title": "Add Billing to Your SaaS in Under 10 Minutes (With Kinde)",
+  "publishedAt": "2025-07-20T22:28:46Z",
+  "fixedAt": "2026-12-20T13:08:48.191Z",
+  "model": "deepseek-v4p1-flash-1214-ultrafast",
+  "found": 3,
+  "fixed": 3,
+  "needsHuman": 0,
+  "seconds": 295.328,
+  "blocks": [
+    {
+      "index": 0,
+      "status": "fixed",
+      "before": "npm install @kinde-oss/kinde-auth-reac",
+      "after": "npm install @kinde-oss/kinde-auth-react",
+      "reason": "The package name was truncated; the correct npm package is @kinde-oss/kinde-auth-react.",
+      "attempts": 1,
+      "feedbackLog": [],
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "tokens": 2359,
+      "seconds": 80.884
+    },
+    {
+      "index": 4,
+      "status": "fixed",
+      "before": "import { useEffect, useState } from \"react\";\nimport { useKindeAuth } from \"@kinde-oss/kinde-auth-react\";\n\nconst { getAccessTokenRaw, isAuthenticated } = useKindeAuth();\nconst [entitlements, setEntitlements] = useState(null);\n\nuseEffect(() => {\n  if (!isAuthenticated) return;\n  async function fetchEntitlements() {\n    const token = await getAccessTokenRaw();\n    const res = await fetch(\n      `${process.env.KINDE_ISSUER_URL}/account_api/v1/entitlements`,\n      { headers: { Authorization: `Bearer ${token}` } }\n    );\n    const data = await res.json();\n    setEntitlements(data);\n  }\n  fetchEntitlements();\n}, [getAccessTokenRaw, isAuthenticated]);",
+      "after": "import { useEffect, useState } from \"react\";\nimport { useKindeAuth } from \"@kinde-oss/kinde-auth-react\";\n\nconst { getAccessToken, isAuthenticated } = useKindeAuth();\nconst [entitlements, setEntitlements] = useState(null);\n\nuseEffect(() => {\n  if (!isAuthenticated) return;\n  async function fetchEntitlements() {\n    const token = await getAccessToken();\n    const res = await fetch(\n      `${process.env.KINDE_ISSUER_URL}/account_api/v1/entitlements`,\n      { headers: { Authorization: `Bearer ${token}` } }\n    );\n    const data = await res.json();\n    setEntitlements(data);\n  }\n  fetchEntitlements();\n}, [getAccessToken, isAuthenticated]);",
+      "reason": "The Kinde context exposes getAccessToken rather than getAccessTokenRaw, so the destructured name and effect dependency were updated to match.",
+      "attempts": 1,
+      "feedbackLog": [],
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "tokens": 2991,
+      "seconds": 90.867
+    },
+    {
+      "index": 6,
+      "status": "fixed",
+      "before": "import { PortalLink } from \"@kinde-oss/kinde-auth-react\";\n\n<PortalLink>Manage Billing</PortalLink>",
+      "after": "import { PortalLink } from \"@kinde-oss/kinde-auth-react/components\";\n\n<PortalLink>Manage Billing</PortalLink>",
+      "reason": "PortalLink is no longer re-exported from the package root; it is exported from the components entry point, so the import path is updated while keeping the same component and usage.",
+      "attempts": 1,
+      "feedbackLog": [],
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "tokens": 14417,
+      "seconds": 120.134
+    }
+  ]
+}

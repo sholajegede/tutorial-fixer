@@ -1,0 +1,181 @@
+{
+  "tool": "tutorial-fixer",
+  "pipeline": "5",
+  "url": "https://dev.to/sholajegede/how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1",
+  "title": "How to Implement RBAC in a Next.js 16 App With Kinde: A Step-by-Step Guide",
+  "slug": "how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1",
+  "username": "sholajegede",
+  "publishedAt": "2026-04-14T10:35:04Z",
+  "checkedAt": "2026-12-19T21:10:50.080Z",
+  "packages": [
+    {
+      "name": "@kinde-oss/kinde-auth-nextjs",
+      "then": "2.12.0",
+      "now": "2.13.3",
+      "changed": true
+    },
+    {
+      "name": "next",
+      "then": "16.2.3",
+      "now": "16.5.3",
+      "changed": true
+    }
+  ],
+  "infra": [
+    {
+      "name": "typescript",
+      "then": "7.1.2",
+      "now": "7.1.2"
+    },
+    {
+      "name": "@types/node",
+      "then": "25.6.0",
+      "now": "26.6.12"
+    },
+    {
+      "name": "react",
+      "then": "19.2.5",
+      "now": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "then": "19.2.5",
+      "now": "19.3.1"
+    },
+    {
+      "name": "@types/react",
+      "then": "19.2.14",
+      "now": "19.3.4"
+    },
+    {
+      "name": "@types/react-dom",
+      "then": "19.2.3",
+      "now": "19.3.0"
+    }
+  ],
+  "then": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": true,
+    "errors": []
+  },
+  "now": {
+    "installOk": true,
+    "installLog": "",
+    "typecheckOk": true,
+    "errors": []
+  },
+  "updateBreaks": [],
+  "culprit": null,
+  "culprits": [],
+  "articleErrors": [
+    {
+      "kind": "mislabelled-file",
+      "block": 4,
+      "detail": "layout.ts contains JSX but is named .ts; checked as layout.tsx"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 3,
+      "lang": "ts",
+      "line": 117,
+      "mode": "file",
+      "path": "app/api/auth/[kindeAuth]/route.ts"
+    },
+    {
+      "index": 4,
+      "lang": "ts",
+      "line": 130,
+      "mode": "mislabelled-file",
+      "path": "layout.tsx"
+    },
+    {
+      "index": 5,
+      "lang": "ts",
+      "line": 173,
+      "mode": "file",
+      "path": "proxy.ts"
+    },
+    {
+      "index": 6,
+      "lang": "ts",
+      "line": 235,
+      "mode": "file",
+      "path": "app/dashboard/page.tsx"
+    },
+    {
+      "index": 7,
+      "lang": "ts",
+      "line": 317,
+      "mode": "file",
+      "path": "app/api/protected/posts/route.ts"
+    },
+    {
+      "index": 8,
+      "lang": "ts",
+      "line": 415,
+      "mode": "file",
+      "path": "components/PermissionGate.tsx"
+    },
+    {
+      "index": 9,
+      "lang": "ts",
+      "line": 444,
+      "mode": "file",
+      "path": "app/dashboard/posts/page.tsx"
+    },
+    {
+      "index": 10,
+      "lang": "ts",
+      "line": 511,
+      "mode": "file",
+      "path": "app/page.tsx"
+    },
+    {
+      "index": 11,
+      "lang": "ts",
+      "line": 550,
+      "mode": "file",
+      "path": "app/dashboard/layout.tsx"
+    },
+    {
+      "index": 12,
+      "lang": "ts",
+      "line": 650,
+      "mode": "snippet",
+      "path": "snippets/snippet-13.tsx"
+    }
+  ],
+  "parsedNothingToCheck": [],
+  "bisectUntested": [],
+  "unplacedOther": [
+    {
+      "index": 0,
+      "lang": "shell",
+      "line": 67
+    },
+    {
+      "index": 1,
+      "lang": "shell",
+      "line": 79
+    },
+    {
+      "index": 2,
+      "lang": "shell",
+      "line": 92
+    }
+  ],
+  "duplicatePaths": [],
+  "unsupportedBlocks": 1,
+  "warnings": [],
+  "verdict": "article-error",
+  "reason": null,
+  "coverage": {
+    "checked": 10,
+    "total": 10
+  },
+  "seconds": 174.459,
+  "missingContext": [],
+  "typeDisagreements": []
+}
