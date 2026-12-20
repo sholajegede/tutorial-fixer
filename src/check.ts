@@ -22,6 +22,8 @@ export const PIPELINE_VERSION = 5;
 
 export interface RunCheckOptions {
   article?: ArticleInfo;
+  /** Called at real pipeline steps, e.g. ('install', 'current copy'). */
+  onProgress?: (step: string, detail?: string) => void;
   /** Verify-only mode: build and type check just the NOW copy, no bisect. */
   nowOnly?: boolean;
   workRootOverride?: string;
@@ -203,8 +205,17 @@ function tail(text: string, n = 2000): string {
 
 export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise<CheckReport> {
   const started = Date.now();
+  const progress = (step: string, detail?: string) => {
+    try {
+      opts.onProgress?.(step, detail);
+    } catch {
+      // a progress listener must never break a check
+    }
+  };
+  progress('fetch', 'article from DEV');
   const article = opts.article ?? (await fetchArticle(url));
   const analysis = analyzeArticle(article.bodyMarkdown);
+  progress('blocks', `${analysis.codeBlockTotal} code blocks`);
 
   const articleErrors: ArticleError[] = [];
   const blockStatus = new Map<number, BlockStatus>();
@@ -258,6 +269,7 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
 
   try {
     // Package resolution — always, even when no code can be checked.
+    progress('versions', 'resolving npm versions');
     const docs = new Map<string, RegistryDoc>();
     const getDoc = async (name: string): Promise<RegistryDoc> => {
       let d = docs.get(name);
@@ -497,8 +509,9 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
     rmSync(workRoot, { recursive: true, force: true });
     mkdirSync(workRoot, { recursive: true });
 
-    const checkCopy = async (dir: string, deps: Record<string, string>, devDeps: Record<string, string>): Promise<CopyResult> => {
+    const checkCopy = async (dir: string, deps: Record<string, string>, devDeps: Record<string, string>, label: string): Promise<CopyResult> => {
       writeProject(dir, projectFiles, { deps, devDeps });
+      progress('install', label);
       let install = await runInProjectContainer(dir, INSTALL_SCRIPT, { offline: false, timeoutMs: 300_000, useNpmCache: true });
       if (install.code !== 0 && /ERESOLVE/.test(install.stderr || install.stdout)) {
         base.warnings.push(`peer-dependency conflict during install in ${dir}; retried with --legacy-peer-deps`);
@@ -507,6 +520,7 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
       if (install.code !== 0) {
         return { installOk: false, installLog: tail(install.stderr || install.stdout), typecheckOk: null, errors: [] };
       }
+      progress('typecheck', label);
       let tc = await runInProjectContainer(dir, TYPECHECK_SCRIPT, { offline: true, timeoutMs: 180_000 });
       let errors = parseTscErrors(`${tc.stdout}\n${tc.stderr}`);
 
@@ -533,9 +547,9 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
 
     let thenRes: CopyResult | null = null;
     if (!opts.nowOnly) {
-      thenRes = await checkCopy(join(workRoot, 'then'), thenDeps, thenDev);
+      thenRes = await checkCopy(join(workRoot, 'then'), thenDeps, thenDev, 'publish-date copy');
     }
-    const nowRes = await checkCopy(join(workRoot, 'now'), nowDeps, nowDev);
+    const nowRes = await checkCopy(join(workRoot, 'now'), nowDeps, nowDev, 'current copy');
     base.then = thenRes;
     base.now = nowRes;
 
@@ -554,6 +568,7 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
       return done({ verdict, reason: null, coverage });
     }
 
+    progress('compare', 'comparing errors');
     const infraSet = { pkgNames: infraPlans.map((p) => p.name), bindings: bindingsFor(infraPlans.map((p) => p.name)) };
     const diff = diffErrors(thenRes?.errors ?? [], nowRes.errors, { pkgNames, bindings }, infraSet);
     const updateBreaks: UpdateBreak[] = diff.breaks.map(({ err, pkg }) => {
@@ -602,7 +617,8 @@ export async function runCheck(url: string, opts: RunCheckOptions = {}): Promise
       for (const p of articlePlans.filter((x) => x.changed)) {
         const deps = { ...thenDeps, [p.name]: p.now };
         const vdir = join(workRoot, 'bisect', p.name.replace(/[^A-Za-z0-9._-]/g, '_'));
-        const out = await checkCopy(vdir, deps, thenDev);
+        progress('bisect', p.name);
+        const out = await checkCopy(vdir, deps, thenDev, `bisect: ${p.name}`);
         if (!out.installOk) {
           base.bisectUntested.push(p.name);
           continue;

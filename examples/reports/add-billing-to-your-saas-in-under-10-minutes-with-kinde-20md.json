@@ -6,7 +6,7 @@
   "slug": "add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md",
   "username": "sholajegede",
   "publishedAt": "2025-07-20T22:28:46Z",
-  "checkedAt": "2026-12-19T21:25:40.623Z",
+  "checkedAt": "2026-12-20T13:57:39.684Z",
   "packages": [
     {
       "name": "@kinde-oss/kinde-auth-react",
@@ -110,6 +110,8 @@
       "detail": "snippets/snippet-7.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
     }
   ],
+  "typeDisagreements": [],
+  "missingContext": [],
   "blocks": [
     {
       "index": 1,
@@ -178,16 +180,5 @@
     "checked": 5,
     "total": 5
   },
-  "seconds": 26.97,
-  "missingContext": [
-    {
-      "block": 4,
-      "detail": "snippets/snippet-5.tsx:3 TS2339: Property 'getAccessTokenRaw' does not exist on type 'KindeContextProps'."
-    },
-    {
-      "block": 6,
-      "detail": "snippets/snippet-7.tsx:1 TS2305: Module '\"@kinde-oss/kinde-auth-react\"' has no exported member 'PortalLink'."
-    }
-  ],
-  "typeDisagreements": []
+  "seconds": 52.61
 }

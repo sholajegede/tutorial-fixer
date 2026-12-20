@@ -6,6 +6,23 @@ It is for DevRel teams and technical writers with years of published tutorials, 
 
 What it does, in one line: **check** (does the code still type check against the publish-date and current versions of its packages?), **batch** (the same for a whole author or a list of URLs), **fix** (repair the broken blocks with an open model and re-verify every repair in Docker), **site** (build the results page).
 
+![The tutorial-fixer Check page showing the billing article result: verdict Wrong when published, 5 of 5 blocks checked, package versions then and now, and three real problems with their lines](docs/images/check-result.png)
+
+## The local app
+
+```bash
+npx tsx src/cli.ts app
+```
+
+Starts a small web app on `http://127.0.0.1:8787` (it prints the address and takes the next free port if 8787 is taken). It listens on 127.0.0.1 only, uses no framework and no extra dependencies, and rejects requests whose Host or Origin is not its own address. Reloading the page reconnects to a running check or repair. A Docker status chip sits in the top bar; checks need Docker, and Repair needs `FIREWORKS_API_KEY` in `.env` (if it is missing, checks still work and Repair says what to set up).
+
+- **Check** (`/`) — paste a dev.to article link and press Check; "Try an example" fills in the billing article. Live progress shows the real steps (fetch article, read code blocks, find versions, install publish-date copy, install current copy, type check, compare). The result shows the verdict, blocks checked, package versions then and now, and each real problem with its line — with type disagreements and missing context listed separately as not counted. If a saved report exists it is shown at once with "Saved result from <date>" and a "Run again" button. If there are real problems, **Repair** runs block by block with live status (asking the model, re-checking, passed, or needs a human), then shows before/after diffs, "Copy fixed block" for each repair, and "Download updated article" (the full Markdown with only the repaired blocks changed).
+- **Find** (`/find`) — search DEV by tag, optional words in the title, a "published before" date, and how many to check (5 by default, 15 at most). Matches are articles with JavaScript or TypeScript code that imports npm packages. Select some and "Check selected" runs them two at a time with live status in each row; finished rows link to their full result; real problems sort first.
+- **Library** (`/library`) — every check saved on this machine: title, author, publish date, verdict, number of problems and repairs. Filter by verdict, search by title.
+- **Results** (`/results`) — the same numbers and charts as the site page, from the same saved data.
+
+The app never publishes or edits anything on DEV.
+
 ## How it works
 
 ```mermaid
@@ -60,6 +77,10 @@ Article: <https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minute
 
 The full article with only these blocks changed is in `examples/fixed/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md.md`, and the per-block record (before, after, reason, attempts, model, tokens, seconds) is in the matching `.json`. Copies of the reports and fixes for all my articles with real problems are in `examples/`.
 
+In the app, the `getAccessTokenRaw` repair looks like this — the saved error, a sentence built from the saved error and the diff, and the before/after diff on a dark panel:
+
+![The repair diff for the billing article's getAccessTokenRaw error: removed lines marked with a minus sign and added lines marked with a plus sign, changing getAccessTokenRaw to getAccessToken](docs/images/repair-diff.png)
+
 ## Results so far
 
 All numbers below are computed from the saved JSON (the tool writes them to `reports/`; copies of my articles' reports are in `examples/reports/`) — the `site` command reads them, nothing is typed by hand.
@@ -69,6 +90,8 @@ All numbers below are computed from the saved JSON (the tool writes them to `rep
 **15 older tutorials by other writers, 2021–2024:** checked, 4 broken by updates. They were chosen from the DEV API by popularity and by packages with major releases since: tag searches for `zod`, `prisma`, `openai`, `langchain`, `reactrouter`, `nextjs` and `express`, filtered to 2021–2024, ranked by reactions, and kept only if the article's code actually imports the package — two per package family plus one spare.
 
 **Repairs:** 7 blocks repaired across the four articles the fix stage was run on, 2 left for a human (the model could not produce a repair that passed re-checking). Every repair is type checked against the current versions in Docker before it is accepted.
+
+![The Results page in the local app: 49 articles scanned, 21 got a verdict, 7 have real problems, 15 older tutorials checked with 4 broken by updates, 7 blocks repaired, 2 left for a human, and verdict bars for both groups](docs/images/results.png)
 
 ## Setup
 
@@ -84,7 +107,7 @@ All numbers below are computed from the saved JSON (the tool writes them to `rep
 
 ```bash
 npm install
-npm test        # 147 unit tests, no Docker needed
+npm test        # 168 unit tests, no Docker needed
 npm run typecheck
 ```
 
@@ -188,3 +211,7 @@ Expected: `check` reports `article-error`, 5 of 5 blocks checked, with three pro
 ## Built with
 
 Built with **Claude Code through Fireworks Nexus on open models**. The `fix` stage's repairs are made by **deepseek-v4p1-flash-1214-ultrafast** — the model Fireworks' `auto` router selected when asked (the tool prints the answering model on every run).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Shola Jegede.

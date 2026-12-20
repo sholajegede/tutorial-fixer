@@ -59,6 +59,19 @@ export async function ensureNodeImage(): Promise<void> {
 
 const NPM_CACHE_VOLUME = 'tutorial-fixer-npm-cache';
 
+/** Quick one-shot check for the UI status chip (no retries). */
+export async function dockerReady(): Promise<boolean> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await run('docker', ['version', '--format', '{{.Server.Version}}'], 8000);
+      if (r.code === 0) return true;
+    } catch {
+      // retry once — a slow Docker VM can miss the first probe
+    }
+  }
+  return false;
+}
+
 export interface DockerRunOptions {
   offline: boolean;
   timeoutMs: number;

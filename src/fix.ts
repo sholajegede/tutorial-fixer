@@ -61,13 +61,26 @@ export interface FixRunResult {
   outcomes: RepairOutcome[];
 }
 
+export interface FixProgressEvent {
+  block: number;
+  phase: 'asking' | 'rechecking' | 'passed' | 'needs-human';
+  detail?: string;
+}
+
 export async function runFixes(
   bodyMarkdown: string,
   fixables: FixableBlock[],
-  deps: { model: FixModel; verify: FixVerifier },
+  deps: { model: FixModel; verify: FixVerifier; onProgress?: (e: FixProgressEvent) => void },
 ): Promise<FixRunResult> {
   let markdown = bodyMarkdown;
   const outcomes: RepairOutcome[] = [];
+  const emit = (e: FixProgressEvent) => {
+    try {
+      deps.onProgress?.(e);
+    } catch {
+      // a progress listener must never break a repair
+    }
+  };
 
   for (const block of fixables) {
     const started = Date.now();
@@ -87,6 +100,7 @@ export async function runFixes(
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       outcome.attempts = attempt;
+      emit({ block: block.index, phase: 'asking', detail: `attempt ${attempt}` });
       let response: RepairAttemptModel;
       try {
         response = await deps.model.repair({ block, previousFeedback: feedback });
@@ -124,12 +138,14 @@ export async function runFixes(
         continue;
       }
 
+      emit({ block: block.index, phase: 'rechecking', detail: `attempt ${attempt}` });
       const verification = await deps.verify.verify(block.index, sub.markdown);
       if (verification.ok) {
         markdown = sub.markdown;
         outcome.status = 'fixed';
         outcome.after = response.fixedCode;
         outcome.reason = response.reason;
+        emit({ block: block.index, phase: 'passed' });
         break;
       }
       feedback = [
@@ -141,6 +157,7 @@ export async function runFixes(
     }
 
     outcome.seconds = (Date.now() - started) / 1000;
+    if (outcome.status !== 'fixed') emit({ block: block.index, phase: 'needs-human', detail: outcome.reason ?? undefined });
     outcomes.push(outcome);
   }
 
@@ -433,14 +450,27 @@ export interface FixReportFile {
   blocks: RepairOutcome[];
 }
 
-export async function runFix(url: string): Promise<FixReportFile> {
+export interface RunFixOptions {
+  /** Called at real repair steps, e.g. ('asking', 'block #5, attempt 1'). */
+  onProgress?: (step: string, detail?: string) => void;
+}
+
+export async function runFix(url: string, opts: RunFixOptions = {}): Promise<FixReportFile> {
   const started = Date.now();
+  const progress = (step: string, detail?: string) => {
+    try {
+      opts.onProgress?.(step, detail);
+    } catch {
+      // a progress listener must never break a repair
+    }
+  };
+  progress('model', 'checking the Fireworks connection');
   const fw = new FireworksModel(loadEnv('FIREWORKS_API_KEY'));
   const modelId = await fw.testCall();
   console.log(`Model answering: ${modelId}`);
 
   const article = await fetchArticle(url);
-  const report = await loadOrRunCheck(url, article);
+  const report = await loadOrRunCheck(url, article, opts.onProgress);
 
   const fixables = collectFixables(article.bodyMarkdown, report);
   const nowDir = join(process.cwd(), '.work', article.slug, 'now');
@@ -465,9 +495,11 @@ export async function runFix(url: string): Promise<FixReportFile> {
     }
   }
 
+  progress('repair', `${fixables.length} block${fixables.length === 1 ? '' : 's'} to repair`);
   const { markdown, outcomes } = await runFixes(article.bodyMarkdown, fixables, {
     model: new TutorialRepairModel(fw),
     verify: makeVerifier(url, article, report),
+    onProgress: (e) => progress(e.phase, `block #${e.block + 1}${e.detail ? `, ${e.detail}` : ''}`),
   });
 
   const fixedDir = join(process.cwd(), 'fixed');
@@ -491,7 +523,7 @@ export async function runFix(url: string): Promise<FixReportFile> {
   return fixReport;
 }
 
-async function loadOrRunCheck(url: string, article: ArticleInfo): Promise<CheckReport> {
+async function loadOrRunCheck(url: string, article: ArticleInfo, onProgress?: (step: string, detail?: string) => void): Promise<CheckReport> {
   const reportPath = join(process.cwd(), 'reports', `${article.slug}.json`);
   const nowDir = join(process.cwd(), '.work', article.slug, 'now');
   if (existsSync(reportPath) && existsSync(nowDir)) {
@@ -504,7 +536,7 @@ async function loadOrRunCheck(url: string, article: ArticleInfo): Promise<CheckR
       // fall through to a fresh run
     }
   }
-  return runCheck(url, { article });
+  return runCheck(url, { article, onProgress });
 }
 
 export function printFixSummary(r: FixReportFile): void {

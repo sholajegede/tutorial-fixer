@@ -54,12 +54,19 @@ a { color: var(--accent-2); }
 .hero-h1 .h-b { color: rgba(255, 243, 230, 0.68); }
 .hero-sub { font-size: 18px; line-height: 1.55; max-width: 46ch; color: #f6dcc9; margin: 0 0 30px; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 600; font-size: 16px; text-decoration: none; padding: 13px 20px; border: 1.5px solid transparent; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 600; font-size: 16px; text-decoration: none; padding: 13px 20px; border: 1.5px solid transparent; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
 .btn .arr { font-family: var(--mono); font-weight: 500; }
-.btn-fill { background: #fbe3cf; color: var(--maroon); border-color: #fbe3cf; }
-.btn-fill:hover { background: #f3d2b6; border-color: #f3d2b6; }
+.btn-fill { background: var(--maroon); color: #fff3e6; border-color: var(--maroon); }
+.btn-fill:hover { background: var(--maroon-3); border-color: var(--maroon-3); }
+.btn-fill:active { background: var(--maroon-2); border-color: var(--maroon-2); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn[disabled], .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.hero .btn-fill { background: #fbe3cf; color: var(--maroon); border-color: #fbe3cf; }
+.hero .btn-fill:hover { background: #f3d2b6; border-color: #f3d2b6; }
+.hero .btn-fill:active { background: #ecc8a9; border-color: #ecc8a9; }
 .btn-line { background: transparent; color: #fff3e6; border-color: rgba(255, 243, 230, 0.7); }
 .btn-line:hover { border-color: #fff3e6; background: rgba(255, 243, 230, 0.08); }
+.btn-line:focus-visible { outline-color: #fff3e6; }
 
 .hero-panel { background: var(--maroon); border: 1px solid var(--maroon-3); box-shadow: 10px 10px 0 rgba(23, 10, 8, 0.35); color: #f7e6d8; padding: 0 0 8px; }
 .hp-head { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px dashed rgba(246, 227, 208, 0.25); font-size: 13px; color: #d9b9a8; }

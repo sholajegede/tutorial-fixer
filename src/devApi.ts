@@ -8,6 +8,7 @@ export interface DevArticle {
   published_at: string;
   body_markdown?: string;
   url: string;
+  positive_reactions_count?: number;
   user?: { username: string };
 }
 
@@ -74,4 +75,21 @@ export async function fetchArticle(input: string): Promise<ArticleInfo> {
     publishedAt: full.published_at,
     bodyMarkdown: full.body_markdown,
   };
+}
+
+export async function listArticlesByTag(tag: string, maxPages = 3): Promise<DevArticle[]> {
+  const out: DevArticle[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const batch = await fetchJson<DevArticle[]>(
+      `https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&per_page=100&page=${page}`,
+      30000,
+    );
+    out.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return out;
+}
+
+export async function fetchArticleBody(id: number): Promise<DevArticle> {
+  return fetchJson<DevArticle>(`https://dev.to/api/articles/${id}`, 30000);
 }

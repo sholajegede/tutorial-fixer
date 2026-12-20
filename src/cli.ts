@@ -3,6 +3,7 @@ import { runBatch, runUrlsBatch } from './batch';
 import { printSummary } from './report';
 import { runFix, printFixSummary } from './fix';
 import { buildSite } from './site';
+import { startApp } from './app';
 import { AppError } from './errors';
 
 const [command, arg] = process.argv.slice(2);
@@ -14,6 +15,7 @@ const usage = (): never => {
   console.error('  npx tsx src/cli.ts batch --urls <file with one dev.to article URL per line>');
   console.error('  npx tsx src/cli.ts fix <dev.to article URL>');
   console.error('  npx tsx src/cli.ts site');
+  console.error('  npx tsx src/cli.ts app');
   process.exit(2);
 };
 
@@ -36,6 +38,8 @@ try {
     console.log(
       `numbers: scanned ${s.myScanned}, tested ${s.myTested}, problems ${s.myWithProblems}, older checked ${s.olderChecked}, older broken ${s.olderBroken}, repaired ${s.blocksRepaired}, left for human ${s.blocksLeftHuman}`,
     );
+  } else if (command === 'app') {
+    await startApp();
   } else {
     usage();
   }
