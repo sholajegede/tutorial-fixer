@@ -152,10 +152,11 @@ export function collectFixables(bodyMarkdown: string, report: CheckReport): Fixa
     if (b.block === null) continue;
     add(b.block, `UPDATE BREAK (${b.pkg ?? 'package undetermined'} ${b.thenVersion ?? '?'} -> ${b.nowVersion ?? '?'}): ${b.file}:${b.line} ${b.code}: ${b.message}`);
   }
-  for (const e of report.now?.errors ?? []) {
-    const idx = blockIndexOf(report, e.file);
-    if (idx === null) continue;
-    add(idx, `${e.file}:${e.line}:${e.col} ${e.code}: ${e.message}`);
+  // Only real article errors are fixable; missing-context errors are not the
+  // article's fault and must not be "fixed" by inventing code.
+  for (const ae of report.articleErrors) {
+    if (ae.kind !== 'type-error' || ae.block === null) continue;
+    add(ae.block, `ARTICLE ERROR (type-error): ${ae.detail}`);
   }
   for (const ae of report.articleErrors) {
     if (ae.kind === 'unknown-package') {

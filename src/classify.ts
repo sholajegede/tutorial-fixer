@@ -10,7 +10,7 @@ const MISSING_CONTEXT_CODES = new Set([
   'TS2451', 'TS2393', 'TS2323', 'TS2392', 'TS2300', 'TS2391', // redeclarations — article shows alternatives or before/after versions
   'TS17004', 'TS8009', 'TS8010', 'TS8011', // jsx / language flags — our tsconfig
   'TS5108', 'TS5102', 'TS5110', 'TS5111', // tsconfig options — our tsconfig
-  'TS7005', 'TS7006', 'TS7012', 'TS7019', 'TS7022', 'TS7023', 'TS7031', 'TS7032', // implicit any — untyped context
+  'TS7005', 'TS7006', 'TS7012', 'TS7016', 'TS7019', 'TS7022', 'TS7023', 'TS7031', 'TS7032', // implicit any — untyped context
 ]);
 
 const MODULE_RE = /(?:Cannot find module|Module)\s+'([^']+)'/;

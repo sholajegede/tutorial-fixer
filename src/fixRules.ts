@@ -53,10 +53,10 @@ export function validateFix(original: string, fixed: string, errorText: string):
     violations.push({ rule: 'no-deletion', detail: 'the fix deletes most of the code without replacing what it did' });
   }
 
-  const originalComments = new Set(commentLines(original));
-  for (const c of commentLines(fixed)) originalComments.delete(c);
-  if (originalComments.size > 0) {
-    violations.push({ rule: 'keep-comments', detail: `the fix drops comments: ${[...originalComments].slice(0, 2).join(' / ')}` });
+  // Comments may be edited (a wrong filename in a comment is itself an error),
+  // but dropping them entirely is losing the writer's words.
+  if (commentLines(fixed).length < commentLines(original).length) {
+    violations.push({ rule: 'keep-comments', detail: 'the fix drops comments instead of keeping or correcting them' });
   }
 
   return violations;
