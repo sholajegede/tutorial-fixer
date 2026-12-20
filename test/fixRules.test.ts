@@ -61,3 +61,12 @@ test('keeping the comments is accepted', () => {
   );
   assert.equal(violations.length, 0);
 });
+
+test('correcting a wrong filename in a comment is accepted', () => {
+  const violations = validateFix(
+    '// layout.ts\nexport default function Layout() { return <html />; }',
+    '// layout.tsx\nexport default function Layout() { return <html />; }',
+    'layout.ts contains JSX but is named .ts',
+  );
+  assert.equal(violations.length, 0);
+});
