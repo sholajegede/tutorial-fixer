@@ -7,235 +7,444 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <span class="wordmark">tutorial-fixer</span>
-    <span class="commands">check · batch · fix</span>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top">tutorial-fixer</a>
+    <div class="nav-links">
+      <a href="#results">Results</a>
+      <a href="#articles">Articles</a>
+      <a href="#how">How it decides</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <pre class="hero-tex" aria-hidden="true">const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ; // return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ; // return − export const }
+; .tsx + export =&gt; const await TS2339 404 − + export =&gt; fn( import TS2339 404 − ? { =&gt; fn( import return () − ? { ) // import return () async } { ) // type [] () async } ; .tsx //
+type export { { ; ; 404 () () const const fn( // // + + ? } } TS2339 TS2339 return [] [] =&gt; =&gt; ) .tsx .tsx − − async await await import import type export export { { ; 404 404 () ()
+async fn( ) 404 return type ? async fn( ) ; return type ? async const ) ; return type + async const ) ; TS2339 type + async const =&gt; ; TS2339 type + − const =&gt; ; TS2339 import + − const =&gt; {
+) return + () export async ) TS2339 // 404 type async =&gt; } fn( ; type − [] ? const ; import .tsx return + const { await ) TS2339 + () export async =&gt; TS2339 // 404 type − =&gt; } fn( ; import
+return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ; // return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ; // return −
+? { ) // type return () async } ; ) // type [] const async } ; .tsx + type [] const await TS2339 ; .tsx + export =&gt; const await TS2339 404 − + export =&gt; fn( import TS2339 404 − ? { =&gt;
+fn( // + + ? ? } TS2339 TS2339 return return [] =&gt; =&gt; ) ) .tsx − − async async await import import type type export { { ; ; 404 () () const const fn( // // + + ? } } TS2339 TS2339
+404 [] export } await fn( .tsx 404 [] export ? await fn( .tsx 404 return export ? await fn( ) 404 return export ? async fn( ) 404 return type ? async fn( ) ; return type ? async const ) ; return type +
+export await ) TS2339 // 404 export async =&gt; } fn( 404 type − [] ? fn( ; import .tsx return ? const { await ) return + () export async ) TS2339 // 404 type async =&gt; } fn( ; type − [] ? const
+await ; // return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ; // return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ;
+.tsx + export =&gt; fn( await TS2339 404 − ? export =&gt; fn( import return 404 − ? { ) fn( import return () async ? { ) // type return () async } ; ) // type [] const async } ; .tsx + type
+[] =&gt; ) ) .tsx .tsx − async async await await import type type export export { ; ; 404 404 () const const fn( fn( // + + ? ? } TS2339 TS2339 return return [] =&gt; =&gt; ) ) .tsx − − async async
+} import // − () [] { } import // .tsx () [] { } await // .tsx () [] export } await // .tsx 404 [] export } await fn( .tsx 404 [] export ? await fn( .tsx 404 return export ? await fn( )
+// () export async =&gt; } // 404 type − [] } fn( ; import .tsx [] ? const { await .tsx return + () export await ) TS2339 // 404 export async =&gt; } fn( 404 type − [] ? fn( ; import .tsx return
+() ? =&gt; await ; // return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ? =&gt; await ; // return − export const } ) import 404 + [] async { fn( TS2339 .tsx type () ?</pre>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker mono"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg> check · batch · fix</div>
+      <h1 class="hero-h1"><span class="h-a">Tutorials stop working after they're published.</span> <span class="h-b">Nobody <span class="nw">re-checks</span> them.</span></h1>
+      <p class="hero-sub">tutorial-fixer type checks published DEV tutorials against the publish-date and current versions of their npm packages, finds what broke, and repairs it.</p>
+      <div class="hero-cta">
+        <a class="btn btn-fill" href="#results"><span class="arr" aria-hidden="true">→</span>See the results</a>
+        <a class="btn btn-line" href="#how"><span class="arr" aria-hidden="true">→</span>How it decides</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-panel" id="hero-panel" aria-label="A real repair from the billing article">
+          <div class="hp-head"><span class="hp-dot" aria-hidden="true"></span><span class="mono">repair · billing article · block #5</span></div>
+          <div class="hp-step hp-broken" data-step="0"><div class="hp-label"><span class="hp-num">1</span> the broken line</div><div class="hp-code dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code"><span class="tok-k">const</span> { getAccessTokenRaw, isAuthenticated } = useKindeAuth();</span></div></div>
+          <div class="hp-step hp-error" data-step="1"><div class="hp-label"><span class="hp-num">2</span> the error</div><div class="hp-code hp-err">TS2339: Property &#39;getAccessTokenRaw&#39; does not exist on type &#39;KindeContextProps&#39;.</div></div>
+          <div class="hp-step hp-fixed" data-step="2"><div class="hp-label"><span class="hp-num">3</span> the fixed line</div><div class="hp-code dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code"><span class="tok-k">const</span> { getAccessToken, isAuthenticated } = useKindeAuth();</span></div></div>
+          <div class="hp-step hp-pass" data-step="3"><div class="hp-label"><span class="hp-num">4</span> re-check</div><div class="hp-code hp-ok">re-check passed — type checks with current versions</div></div>
+        </div>
+    </div>
   </div>
 </header>
-<main class="wrap">
-  <section class="intro">
-    <h1>Tutorials keep getting readers long after their code stops working — and nobody re-checks them.</h1>
-    <p class="sub">tutorial-fixer re-checks published DEV tutorials against the publish-date and current versions of their npm packages, finds what broke, and repairs it. The numbers and findings below are computed from the saved reports; nothing is typed in.</p>
+
+<main id="main">
+  <section class="sec" id="results">
+    <div class="wrap">
+      <div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Results</span></div>
+      <h2 class="h"><span class="h-a">What the checks</span> <span class="h-b">found so far</span></h2>
+      <p class="lede">Every number below is computed from the saved reports; nothing is typed in. Results for tutorials by other writers appear as totals only.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-n mono">49</div><div class="stat-l">of my articles scanned</div></div>
+        <div class="stat"><div class="stat-n mono">21</div><div class="stat-l">got a verdict</div></div>
+        <div class="stat"><div class="stat-n mono">7</div><div class="stat-l">have real problems</div></div>
+        <div class="stat"><div class="stat-n mono">15</div><div class="stat-l">older tutorials checked</div></div>
+        <div class="stat"><div class="stat-n mono">4</div><div class="stat-l">older tutorials broken by updates</div></div>
+        <div class="stat"><div class="stat-n mono">7</div><div class="stat-l">blocks repaired</div></div>
+        <div class="stat"><div class="stat-n mono">2</div><div class="stat-l">blocks left for a human</div></div>
+      </div>
+      <div class="bars">
+        <div class="bar-block">
+          <div class="bar-title"><span class="mono">49</span> of my articles, by verdict</div>
+          <div class="barwrap">
+              <div class="bar" role="img" aria-label="My articles by verdict: 1 broken by updates, 6 article errors, 14 no break found, 28 could not check, of 49">
+                <span class="seg seg-broken" style="width:2.04%" title="broken by updates: 1"></span><span class="seg seg-err" style="width:12.24%" title="article error: 6"></span><span class="seg seg-ok" style="width:28.57%" title="no break found: 14"></span><span class="seg seg-cnc" style="width:57.14%" title="could not check: 28"></span>
+              </div>
+              <ul class="legend">
+                <li><i class="sw sw-broken"></i><span class="mono">1</span> broken by updates</li>
+                <li><i class="sw sw-err"></i><span class="mono">6</span> article errors</li>
+                <li><i class="sw sw-ok"></i><span class="mono">14</span> no break found</li>
+                <li><i class="sw sw-cnc"></i><span class="mono">28</span> could not check</li>
+              </ul>
+            </div>
+        </div>
+        <div class="bar-block">
+          <div class="bar-title"><span class="mono">15</span> older tutorials, by verdict</div>
+          <div class="barwrap">
+              <div class="bar" role="img" aria-label="Older tutorials by verdict: 4 broken by updates, 1 article errors, 5 no break found, 5 could not check, of 15">
+                <span class="seg seg-broken" style="width:26.67%" title="broken by updates: 4"></span><span class="seg seg-err" style="width:6.67%" title="article error: 1"></span><span class="seg seg-ok" style="width:33.33%" title="no break found: 5"></span><span class="seg seg-cnc" style="width:33.33%" title="could not check: 5"></span>
+              </div>
+              <ul class="legend">
+                <li><i class="sw sw-broken"></i><span class="mono">4</span> broken by updates</li>
+                <li><i class="sw sw-err"></i><span class="mono">1</span> article errors</li>
+                <li><i class="sw sw-ok"></i><span class="mono">5</span> no break found</li>
+                <li><i class="sw sw-cnc"></i><span class="mono">5</span> could not check</li>
+              </ul>
+            </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="numbers" aria-label="Results so far">
-      <div class="stat"><div class="stat-n">49</div><div class="stat-l">of my articles scanned</div></div>
-      <div class="stat"><div class="stat-n">21</div><div class="stat-l">got a verdict</div></div>
-      <div class="stat"><div class="stat-n">7</div><div class="stat-l">have real problems</div></div>
-      <div class="stat"><div class="stat-n">15</div><div class="stat-l">older tutorials checked</div></div>
-      <div class="stat"><div class="stat-n">4</div><div class="stat-l">broken by updates</div></div>
-      <div class="stat"><div class="stat-n">7</div><div class="stat-l">blocks repaired</div></div>
-      <div class="stat"><div class="stat-n">2</div><div class="stat-l">left for a human</div></div>
+  <section class="sec" id="articles">
+    <div class="wrap">
+      <div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Articles</span></div>
+      <h2 class="h"><span class="h-a">My 7 articles</span> <span class="h-b">with real problems</span></h2>
+      <p class="lede">Open a row for the broken line, what is wrong, the package and both versions, whether an update broke it or it was wrong when published, and the before/after diff where it was repaired.</p>
+      <div class="rows">
+        <details class="article" id="article-1">
+          <summary>
+            <span class="row-num mono">01</span>
+            <span class="row-main"><span class="row-title">Add Billing to Your SaaS in Under 10 Minutes (With Kinde)</span><span class="row-meta"><span class="tag tag-wrong">wrong when published</span><span class="mono row-date">2025-07-20</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md">https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">install command</code></div>
+              <div class="problem-msg">Unknown npm package &quot;@kinde-oss/kinde-auth-reac&quot; (referenced by the article)</div>
+              
+            </div>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">snippets/snippet-5.tsx:3</code></div>
+              <div class="problem-msg">TS2339: Property &#39;getAccessTokenRaw&#39; does not exist on type &#39;KindeContextProps&#39;.</div>
+              
+            </div>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">snippets/snippet-7.tsx:1</code></div>
+              <div class="problem-msg">TS2305: Module &#39;&quot;@kinde-oss/kinde-auth-react&quot;&#39; has no exported member &#39;PortalLink&#39;.</div>
+              
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="repair">
+              <div class="repair-head">Block #1 — repaired</div>
+              <div class="repair-reason">Wrong when published (the same error is there at the publish date): Unknown npm package &quot;@kinde-oss/kinde-auth-reac&quot; (referenced by the article). The repair changes @kinde-oss/kinde-auth-reac to @kinde-oss/kinde-auth-react.</div>
+              <div class="diff" role="group" aria-label="Repair diff for block 1">
+            <div class="diff-legend"><span class="lg lg-del"><b aria-hidden="true">−</b> removed</span><span class="lg lg-add"><b aria-hidden="true">+</b> added</span></div>
+            <div class="diff-body"><div class="dl dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code">npm install @kinde-oss/kinde-auth-reac</span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code">npm install @kinde-oss/kinde-auth-react</span></div></div>
+          </div>
+            </div>
+            <div class="repair">
+              <div class="repair-head">Block #5 — repaired</div>
+              <div class="repair-reason">Wrong when published (the same error is there at the publish date): TS2339: Property &#39;getAccessTokenRaw&#39; does not exist on type &#39;KindeContextProps&#39;.. The repair changes getAccessTokenRaw to getAccessToken.</div>
+              <div class="diff" role="group" aria-label="Repair diff for block 5">
+            <div class="diff-legend"><span class="lg lg-del"><b aria-hidden="true">−</b> removed</span><span class="lg lg-add"><b aria-hidden="true">+</b> added</span></div>
+            <div class="diff-body"><div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">import</span> { <span class="tok-k">useEffect</span>, <span class="tok-k">useState</span> } <span class="tok-k">from</span> <span class="tok-s">&quot;react&quot;</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">import</span> { useKindeAuth } <span class="tok-k">from</span> <span class="tok-s">&quot;@kinde-oss/kinde-auth-react&quot;</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code"><span class="tok-k">const</span> { getAccessTokenRaw, isAuthenticated } = useKindeAuth();</span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code"><span class="tok-k">const</span> { getAccessToken, isAuthenticated } = useKindeAuth();</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">const</span> [entitlements, setEntitlements] = <span class="tok-k">useState</span>(<span class="tok-k">null</span>);</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">useEffect</span>(() =&gt; {</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  <span class="tok-k">if</span> (!isAuthenticated) <span class="tok-k">return</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  <span class="tok-k">async</span> <span class="tok-k">function</span> fetchEntitlements() {</span></div>
+<div class="dl dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code">    <span class="tok-k">const</span> token = <span class="tok-k">await</span> getAccessTokenRaw();</span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code">    <span class="tok-k">const</span> token = <span class="tok-k">await</span> getAccessToken();</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    <span class="tok-k">const</span> res = <span class="tok-k">await</span> fetch(</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">      <span class="tok-s">`${process.env.KINDE_ISSUER_URL}/account_api/v1/entitlements`</span>,</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">      { headers: { Authorization: <span class="tok-s">`Bearer ${token}`</span> } }</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    );</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    <span class="tok-k">const</span> data = <span class="tok-k">await</span> res.json();</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    setEntitlements(data);</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  }</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  fetchEntitlements();</span></div>
+<div class="dl dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code">}, [getAccessTokenRaw, isAuthenticated]);</span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code">}, [getAccessToken, isAuthenticated]);</span></div></div>
+          </div>
+            </div>
+            <div class="repair">
+              <div class="repair-head">Block #7 — repaired</div>
+              <div class="repair-reason">Wrong when published (the same error is there at the publish date): TS2305: Module &#39;&quot;@kinde-oss/kinde-auth-react&quot;&#39; has no exported member &#39;PortalLink&#39;.. The repair changes @kinde-oss/kinde-auth-react to @kinde-oss/kinde-auth-react/components.</div>
+              <div class="diff" role="group" aria-label="Repair diff for block 7">
+            <div class="diff-legend"><span class="lg lg-del"><b aria-hidden="true">−</b> removed</span><span class="lg lg-add"><b aria-hidden="true">+</b> added</span></div>
+            <div class="diff-body"><div class="dl dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code"><span class="tok-k">import</span> { PortalLink } <span class="tok-k">from</span> <span class="tok-s">&quot;@kinde-oss/kinde-auth-react&quot;</span>;</span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code"><span class="tok-k">import</span> { PortalLink } <span class="tok-k">from</span> <span class="tok-s">&quot;@kinde-oss/kinde-auth-react/components&quot;</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">&lt;PortalLink&gt;Manage Billing&lt;/PortalLink&gt;</span></div></div>
+          </div>
+            </div>
+          </div>
+        </details>
+        <details class="article" id="article-2">
+          <summary>
+            <span class="row-num mono">02</span>
+            <span class="row-main"><span class="row-title">How to Implement RBAC in a Next.js 16 App With Kinde: A Step-by-Step Guide</span><span class="row-meta"><span class="tag tag-wrong">wrong when published</span><span class="mono row-date">2026-04-14</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1">https://dev.to/sholajegede/how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">layout.ts contains JSX but is named .ts; checked as layout.tsx</code></div>
+              <div class="problem-msg">layout.ts contains JSX but is named .ts; checked as layout.tsx</div>
+              
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="repair">
+              <div class="repair-head">Block #5 — repaired</div>
+              <div class="repair-reason">Wrong when published (the same error is there at the publish date): layout.ts contains JSX but is named .ts; checked as layout.tsx. The repair updates the file name comment to layout.tsx.</div>
+              <div class="diff" role="group" aria-label="Repair diff for block 5">
+            <div class="diff-legend"><span class="lg lg-del"><b aria-hidden="true">−</b> removed</span><span class="lg lg-add"><b aria-hidden="true">+</b> added</span></div>
+            <div class="diff-body"><div class="dl dl-del"><span class="dl-sign" aria-hidden="true">−</span><span class="dl-code"><span class="tok-c">// layout.ts</span></span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code"><span class="tok-c">// layout.tsx</span></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">import</span> <span class="tok-k">type</span> { Metadata } <span class="tok-k">from</span> <span class="tok-s">&quot;next&quot;</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">import</span> { Geist, Geist_Mono } <span class="tok-k">from</span> <span class="tok-s">&quot;next/font/google&quot;</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">import</span> <span class="tok-s">&quot;./globals.css&quot;</span>;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">const</span> geistSans = Geist({</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  variable: <span class="tok-s">&quot;--font-geist-sans&quot;</span>,</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  subsets: [<span class="tok-s">&quot;latin&quot;</span>],</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">});</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">const</span> geistMono = Geist_Mono({</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  variable: <span class="tok-s">&quot;--font-geist-mono&quot;</span>,</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  subsets: [<span class="tok-s">&quot;latin&quot;</span>],</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">});</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">export</span> <span class="tok-k">const</span> metadata: Metadata = {</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  title: <span class="tok-s">&quot;My RBAC App&quot;</span>,</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  description: <span class="tok-s">&quot;Built with Next.js 16 and Kinde&quot;</span>,</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">};</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code"><span class="tok-k">export</span> <span class="tok-k">default</span> <span class="tok-k">function</span> RootLayout({</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  children,</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">}: Readonly&lt;{</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  children: React.ReactNode;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">}&gt;) {</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  <span class="tok-k">return</span> (</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    &lt;html</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">      lang=<span class="tok-s">&quot;en&quot;</span></span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">      className={<span class="tok-s">`${geistSans.variable} ${geistMono.variable} h-full antialiased`</span>}</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    &gt;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">      &lt;body className=<span class="tok-s">&quot;min-h-full flex flex-col&quot;</span>&gt;{children}&lt;/body&gt;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">    &lt;/html&gt;</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">  );</span></div>
+<div class="dl dl-ctx"><span class="dl-sign" aria-hidden="true"> </span><span class="dl-code">}</span></div>
+<div class="dl dl-add"><span class="dl-sign" aria-hidden="true">+</span><span class="dl-code"></span></div></div>
+          </div>
+            </div>
+          </div>
+        </details>
+        <details class="article" id="article-3">
+          <summary>
+            <span class="row-num mono">03</span>
+            <span class="row-main"><span class="row-title">I Wanted to Learn Faster, So I Built a Voice AI Tutor with GPT-4 in a Weekend</span><span class="row-meta"><span class="tag tag-break">broken by updates</span><span class="mono row-date">2025-07-31</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/i-wanted-to-learn-faster-so-i-built-a-voice-ai-tutor-with-gpt-4-in-a-weekend-3ke0">https://dev.to/sholajegede/i-wanted-to-learn-faster-so-i-built-a-voice-ai-tutor-with-gpt-4-in-a-weekend-3ke0</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-break">broken by an update</span><code class="loc">app/page.tsx:7</code></div>
+              <div class="problem-msg">Module &#39;&quot;/project/node_modules/lottie-react/build/index&quot;&#39; has no default export. Did you mean to use &#39;import { Lottie } from &quot;/project/node_modules/lottie-react/build/index&quot;&#39; instead?</div>
+              <div class="pkg"><span class="k">package</span> lottie-react <span class="ver">2.4.1 → 3.1.2</span></div>
+            </div>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-break">broken by an update</span><code class="loc">app/page.tsx:7</code></div>
+              <div class="problem-msg">Module &#39;&quot;lottie-react&quot;&#39; has no exported member &#39;LottieRefCurrentProps&#39;.</div>
+              <div class="pkg"><span class="k">package</span> lottie-react <span class="ver">2.4.1 → 3.1.2</span></div>
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
+          </div>
+        </details>
+        <details class="article" id="article-4">
+          <summary>
+            <span class="row-num mono">04</span>
+            <span class="row-main"><span class="row-title">How to Send Auth Codes via WhatsApp in Your App With Kinde</span><span class="row-meta"><span class="tag tag-wrong">wrong when published</span><span class="mono row-date">2026-05-15</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/how-to-send-auth-codes-via-whatsapp-in-your-app-with-kinde-6k9">https://dev.to/sholajegede/how-to-send-auth-codes-via-whatsapp-in-your-app-with-kinde-6k9</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">app/api/example/route.ts:23</code></div>
+              <div class="problem-msg">TS2339: Property &#39;phone&#39; does not exist on type &#39;KindeUser&lt;Record&lt;string, any&gt;&gt;&#39;.</div>
+              
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
+          </div>
+        </details>
+        <details class="article" id="article-5">
+          <summary>
+            <span class="row-num mono">05</span>
+            <span class="row-main"><span class="row-title">How to Add Free Trials to Your SaaS Without Friction: A Step-by-Step Guide With Kinde</span><span class="row-meta"><span class="tag tag-wrong">wrong when published</span><span class="mono row-date">2026-05-14</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/how-to-add-free-trials-to-your-saas-without-friction-a-step-by-step-guide-with-kinde-23ce">https://dev.to/sholajegede/how-to-add-free-trials-to-your-saas-without-friction-a-step-by-step-guide-with-kinde-23ce</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">app/api/webhooks/kinde/route.ts:2</code></div>
+              <div class="problem-msg">TS2305: Module &#39;&quot;@kinde/webhooks&quot;&#39; has no exported member &#39;getKindeWebhookDecodedEvent&#39;.</div>
+              
+            </div>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">postUserAuthentication/Workflow.ts:20</code></div>
+              <div class="problem-msg">TS2339: Property &#39;isExistingUser&#39; does not exist on type &#39;{ domains: { kindeDomain: string; }; application: { clientId: string; }; } &amp; { workflow: { trigger: WorkflowTrigger.PostAuthentication; }; user: { id: string; }; auth: { connectionId: string; isNewUserRecordCreated: boolean; }; }&#39;.</div>
+              
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
+          </div>
+        </details>
+        <details class="article" id="article-6">
+          <summary>
+            <span class="row-num mono">06</span>
+            <span class="row-main"><span class="row-title">From Side Project to Paid SaaS, Adding Subscriptions &amp; Usage Tiers to my AI App</span><span class="row-meta"><span class="tag tag-wrong">wrong when published</span><span class="mono row-date">2025-07-31</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/from-side-project-to-paid-saas-adding-subscriptions-usage-tiers-to-an-ai-app-1ml4">https://dev.to/sholajegede/from-side-project-to-paid-saas-adding-subscriptions-usage-tiers-to-an-ai-app-1ml4</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">snippets/snippet-1.tsx:9</code></div>
+              <div class="problem-msg">TS2339: Property &#39;user_metadata&#39; does not exist on type &#39;KindeUser&lt;Record&lt;string, any&gt;&gt;&#39;.</div>
+              
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
+          </div>
+        </details>
+        <details class="article" id="article-7">
+          <summary>
+            <span class="row-num mono">07</span>
+            <span class="row-main"><span class="row-title">How Kinde Billing Actually Works</span><span class="row-meta"><span class="tag tag-wrong">wrong when published</span><span class="mono row-date">2025-07-20</span></span></span>
+            <span class="row-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="article-body">
+            <div class="article-meta"><a href="https://dev.to/sholajegede/how-kinde-billing-actually-works-8fc">https://dev.to/sholajegede/how-kinde-billing-actually-works-8fc</a></div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>What is wrong</span></div></h3>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">snippets/snippet-1.tsx:1</code></div>
+              <div class="problem-msg">TS2305: Module &#39;&quot;@kinde-oss/kinde-auth-react&quot;&#39; has no exported member &#39;PortalLink&#39;.</div>
+              
+            </div>
+            <div class="problem">
+              <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code class="loc">snippets/snippet-2.tsx:16</code></div>
+              <div class="problem-msg">TS2339: Property &#39;getAccessTokenRaw&#39; does not exist on type &#39;KindeContextProps&#39;.</div>
+              
+            </div>
+            <h3 class="sub-label"><div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Repairs</span></div></h3>
+            <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
-  <section class="articles">
-    <h2>My 7 articles with real problems</h2>
-    <p class="sectionnote">Open each one for the broken line, what is wrong, the package and both versions, and the repair diff where there is one. Results for tutorials by other writers appear only as totals above.</p>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-break">broken by updates</span></span><span class="sum-title">I Wanted to Learn Faster, So I Built a Voice AI Tutor with GPT-4 in a Weekend</span><span class="sum-date">2025-07-31</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/i-wanted-to-learn-faster-so-i-built-a-voice-ai-tutor-with-gpt-4-in-a-weekend-3ke0">https://dev.to/sholajegede/i-wanted-to-learn-faster-so-i-built-a-voice-ai-tutor-with-gpt-4-in-a-weekend-3ke0</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-break">broken by an update</span><code>app/page.tsx:7</code><span class="pkg">lottie-react 2.4.1 → 3.1.2</span></div>
-          <div class="problem-msg">Module &#39;&quot;/project/node_modules/lottie-react/build/index&quot;&#39; has no default export. Did you mean to use &#39;import { Lottie } from &quot;/project/node_modules/lottie-react/build/index&quot;&#39; instead?</div>
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>How it decides</span></div>
+      <h2 class="h"><span class="h-a">From article to</span> <span class="h-b">a checked repair</span></h2>
+      <div class="how-grid">
+        <ol class="steps">
+          <li class="step">
+            <button type="button" class="step-btn is-active" data-step="0" aria-controls="step-out-0" aria-pressed="true">
+              <span class="step-num mono">01</span>
+              <span class="step-body"><span class="step-title">Two copies, two dates</span><span class="step-text">Every code block is installed and type checked twice inside Docker: once against each package&#39;s newest version published on or before the article&#39;s publish date, once against today&#39;s latest versions.</span></span>
+            </button>
+          </li>
+          <li class="step">
+            <button type="button" class="step-btn" data-step="1" aria-controls="step-out-1" aria-pressed="false">
+              <span class="step-num mono">02</span>
+              <span class="step-body"><span class="step-title">What counts as a problem</span><span class="step-text">Only errors a reader would really hit: a package that is not on npm, an import the package does not export, a file type that is wrong (JSX in a .ts file), or a method or field that is in neither the package&#39;s types nor its JavaScript. Type disagreements — extra props, extra keys, values that do not match a type — are reported in the report but not counted as mistakes. Missing context is set aside.</span></span>
+            </button>
+          </li>
+          <li class="step">
+            <button type="button" class="step-btn" data-step="2" aria-controls="step-out-2" aria-pressed="false">
+              <span class="step-num mono">03</span>
+              <span class="step-body"><span class="step-title">Broken by an update, or wrong when published</span><span class="step-text">An error that appears only under today&#39;s versions means an update broke it; the tool moves one package at a time from its old version to the new one to name the culprit. An error present under both versions was wrong when published.</span></span>
+            </button>
+          </li>
+          <li class="step">
+            <button type="button" class="step-btn" data-step="3" aria-controls="step-out-3" aria-pressed="false">
+              <span class="step-num mono">04</span>
+              <span class="step-body"><span class="step-title">Repair, then re-check</span><span class="step-text">The model gets the block, the exact errors, both versions and the package&#39;s real names, closest first. A repair is rejected if it adds @ts-ignore, a new any, or a cast that hides the error. Every accepted repair is type checked again in Docker; after three failed attempts the block is left for a human.</span></span>
+            </button>
+          </li>
+        </ol>
+        <div class="how-panel" aria-live="polite">
+          <div class="hp-head"><span class="hp-dot" aria-hidden="true"></span><span class="mono">real output · saved reports</span></div>
+          <div class="how-out">
+          <pre class="step-out is-active" id="step-out-0" data-step="0">@kinde-oss/kinde-auth-react  5.5.0 → 5.14.0
+react  19.1.0 → 19.3.1</pre>
+          <pre class="step-out" id="step-out-1" data-step="1">verdict  article-error
+coverage 5/5
+problems 3</pre>
+          <pre class="step-out" id="step-out-2" data-step="2">culprit  lottie-react 2.4.1 → 3.1.2
+app/page.tsx:7 Module &#39;&quot;/project/node_modules/lottie-react/build/index&quot;&#39; has no default export. Did you mean to use &#39;import { Lottie } from &quot;/project/node_modules/lottie-react/build/index&quot;&#39; instead?</pre>
+          <pre class="step-out" id="step-out-3" data-step="3">found 3 · fixed 3 · needs a human 0
+block #1  fixed
+block #5  fixed
+block #7  fixed</pre>
+          </div>
         </div>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-break">broken by an update</span><code>app/page.tsx:7</code><span class="pkg">lottie-react 2.4.1 → 3.1.2</span></div>
-          <div class="problem-msg">Module &#39;&quot;lottie-react&quot;&#39; has no exported member &#39;LottieRefCurrentProps&#39;.</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
-        </div>
-      </details>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-wrong">wrong when published</span></span><span class="sum-title">How to Send Auth Codes via WhatsApp in Your App With Kinde</span><span class="sum-date">2026-05-15</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/how-to-send-auth-codes-via-whatsapp-in-your-app-with-kinde-6k9">https://dev.to/sholajegede/how-to-send-auth-codes-via-whatsapp-in-your-app-with-kinde-6k9</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>app/api/example/route.ts:23</code></div>
-          <div class="problem-msg">TS2339: Property &#39;phone&#39; does not exist on type &#39;KindeUser&lt;Record&lt;string, any&gt;&gt;&#39;.</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
-        </div>
-      </details>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-wrong">wrong when published</span></span><span class="sum-title">How to Add Free Trials to Your SaaS Without Friction: A Step-by-Step Guide With Kinde</span><span class="sum-date">2026-05-14</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/how-to-add-free-trials-to-your-saas-without-friction-a-step-by-step-guide-with-kinde-23ce">https://dev.to/sholajegede/how-to-add-free-trials-to-your-saas-without-friction-a-step-by-step-guide-with-kinde-23ce</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>app/api/webhooks/kinde/route.ts:2</code></div>
-          <div class="problem-msg">TS2305: Module &#39;&quot;@kinde/webhooks&quot;&#39; has no exported member &#39;getKindeWebhookDecodedEvent&#39;.</div>
-        </div>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>postUserAuthentication/Workflow.ts:20</code></div>
-          <div class="problem-msg">TS2339: Property &#39;isExistingUser&#39; does not exist on type &#39;{ domains: { kindeDomain: string; }; application: { clientId: string; }; } &amp; { workflow: { trigger: WorkflowTrigger.PostAuthentication; }; user: { id: string; }; auth: { connectionId: string; isNewUserRecordCreated: boolean; }; }&#39;.</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
-        </div>
-      </details>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-wrong">wrong when published</span></span><span class="sum-title">How to Implement RBAC in a Next.js 16 App With Kinde: A Step-by-Step Guide</span><span class="sum-date">2026-04-14</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1">https://dev.to/sholajegede/how-to-implement-rbac-in-a-nextjs-16-app-with-kinde-a-step-by-step-guide-1ic1</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>layout.ts contains JSX but is named .ts; checked as layout.tsx</code></div>
-          <div class="problem-msg">layout.ts contains JSX but is named .ts; checked as layout.tsx</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="repair">
-          <div class="repair-head">Block #5 — repaired</div>
-          <div class="repair-reason">The file contains JSX so it must be named layout.tsx, as noted in the first-line comment.</div>
-          <div class="diff"><div class="dl dl-del"><span class="dl-sign">-</span><span class="dl-code"><span class="tok-c">// layout.ts</span></span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code"><span class="tok-c">// layout.tsx</span></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">import</span> <span class="tok-k">type</span> { Metadata } <span class="tok-k">from</span> <span class="tok-s">&quot;next&quot;</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">import</span> { Geist, Geist_Mono } <span class="tok-k">from</span> <span class="tok-s">&quot;next/font/google&quot;</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">import</span> <span class="tok-s">&quot;./globals.css&quot;</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">const</span> geistSans = Geist({</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  variable: <span class="tok-s">&quot;--font-geist-sans&quot;</span>,</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  subsets: [<span class="tok-s">&quot;latin&quot;</span>],</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">});</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">const</span> geistMono = Geist_Mono({</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  variable: <span class="tok-s">&quot;--font-geist-mono&quot;</span>,</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  subsets: [<span class="tok-s">&quot;latin&quot;</span>],</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">});</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">export</span> <span class="tok-k">const</span> metadata: Metadata = {</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  title: <span class="tok-s">&quot;My RBAC App&quot;</span>,</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  description: <span class="tok-s">&quot;Built with Next.js 16 and Kinde&quot;</span>,</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">};</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">export</span> <span class="tok-k">default</span> <span class="tok-k">function</span> RootLayout({</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  children,</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">}: Readonly&lt;{</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  children: React.ReactNode;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">}&gt;) {</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  <span class="tok-k">return</span> (</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    &lt;html</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">      lang=<span class="tok-s">&quot;en&quot;</span></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">      className={<span class="tok-s">`${geistSans.variable} ${geistMono.variable} h-full antialiased`</span>}</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    &gt;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">      &lt;body className=<span class="tok-s">&quot;min-h-full flex flex-col&quot;</span>&gt;{children}&lt;/body&gt;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    &lt;/html&gt;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  );</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">}</span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code"></span></div></div>
-        </div>
-        </div>
-      </details>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-wrong">wrong when published</span></span><span class="sum-title">From Side Project to Paid SaaS, Adding Subscriptions &amp; Usage Tiers to my AI App</span><span class="sum-date">2025-07-31</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/from-side-project-to-paid-saas-adding-subscriptions-usage-tiers-to-an-ai-app-1ml4">https://dev.to/sholajegede/from-side-project-to-paid-saas-adding-subscriptions-usage-tiers-to-an-ai-app-1ml4</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>snippets/snippet-1.tsx:9</code></div>
-          <div class="problem-msg">TS2339: Property &#39;user_metadata&#39; does not exist on type &#39;KindeUser&lt;Record&lt;string, any&gt;&gt;&#39;.</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
-        </div>
-      </details>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-wrong">wrong when published</span></span><span class="sum-title">How Kinde Billing Actually Works</span><span class="sum-date">2025-07-20</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/how-kinde-billing-actually-works-8fc">https://dev.to/sholajegede/how-kinde-billing-actually-works-8fc</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>snippets/snippet-1.tsx:1</code></div>
-          <div class="problem-msg">TS2305: Module &#39;&quot;@kinde-oss/kinde-auth-react&quot;&#39; has no exported member &#39;PortalLink&#39;.</div>
-        </div>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>snippets/snippet-2.tsx:16</code></div>
-          <div class="problem-msg">TS2339: Property &#39;getAccessTokenRaw&#39; does not exist on type &#39;KindeContextProps&#39;.</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="norepair">Not repaired yet — the fix stage has not been run on this article.</div>
-        </div>
-      </details>
-      <details class="article">
-        <summary><span class="sum-verdict"><span class="tag tag-wrong">wrong when published</span></span><span class="sum-title">Add Billing to Your SaaS in Under 10 Minutes (With Kinde)</span><span class="sum-date">2025-07-20</span></summary>
-        <div class="article-body">
-          <div class="article-meta"><a href="https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md">https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minutes-with-kinde-20md</a></div>
-          <h3>What is wrong</h3>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>install command</code></div>
-          <div class="problem-msg">Unknown npm package &quot;@kinde-oss/kinde-auth-reac&quot; (referenced by the article)</div>
-        </div>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>snippets/snippet-5.tsx:3</code></div>
-          <div class="problem-msg">TS2339: Property &#39;getAccessTokenRaw&#39; does not exist on type &#39;KindeContextProps&#39;.</div>
-        </div>
-        <div class="problem">
-          <div class="problem-head"><span class="tag tag-wrong">wrong when published</span><code>snippets/snippet-7.tsx:1</code></div>
-          <div class="problem-msg">TS2305: Module &#39;&quot;@kinde-oss/kinde-auth-react&quot;&#39; has no exported member &#39;PortalLink&#39;.</div>
-        </div>
-          <h3>Repairs</h3>
-        <div class="repair">
-          <div class="repair-head">Block #1 — repaired</div>
-          <div class="repair-reason">The package name was truncated; the correct npm package is @kinde-oss/kinde-auth-react.</div>
-          <div class="diff"><div class="dl dl-del"><span class="dl-sign">-</span><span class="dl-code">npm install @kinde-oss/kinde-auth-reac</span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code">npm install @kinde-oss/kinde-auth-react</span></div></div>
-        </div>
-        <div class="repair">
-          <div class="repair-head">Block #5 — repaired</div>
-          <div class="repair-reason">The Kinde context exposes getAccessToken rather than getAccessTokenRaw, so the destructured name and effect dependency were updated to match.</div>
-          <div class="diff"><div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">import</span> { <span class="tok-k">useEffect</span>, <span class="tok-k">useState</span> } <span class="tok-k">from</span> <span class="tok-s">&quot;react&quot;</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">import</span> { useKindeAuth } <span class="tok-k">from</span> <span class="tok-s">&quot;@kinde-oss/kinde-auth-react&quot;</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl dl-del"><span class="dl-sign">-</span><span class="dl-code"><span class="tok-k">const</span> { getAccessTokenRaw, isAuthenticated } = useKindeAuth();</span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code"><span class="tok-k">const</span> { getAccessToken, isAuthenticated } = useKindeAuth();</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">const</span> [entitlements, setEntitlements] = <span class="tok-k">useState</span>(<span class="tok-k">null</span>);</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"><span class="tok-k">useEffect</span>(() =&gt; {</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  <span class="tok-k">if</span> (!isAuthenticated) <span class="tok-k">return</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  <span class="tok-k">async</span> <span class="tok-k">function</span> fetchEntitlements() {</span></div>
-<div class="dl dl-del"><span class="dl-sign">-</span><span class="dl-code">    <span class="tok-k">const</span> token = <span class="tok-k">await</span> getAccessTokenRaw();</span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code">    <span class="tok-k">const</span> token = <span class="tok-k">await</span> getAccessToken();</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    <span class="tok-k">const</span> res = <span class="tok-k">await</span> fetch(</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">      <span class="tok-s">`${process.env.KINDE_ISSUER_URL}/account_api/v1/entitlements`</span>,</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">      { headers: { Authorization: <span class="tok-s">`Bearer ${token}`</span> } }</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    );</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    <span class="tok-k">const</span> data = <span class="tok-k">await</span> res.json();</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">    setEntitlements(data);</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  }</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">  fetchEntitlements();</span></div>
-<div class="dl dl-del"><span class="dl-sign">-</span><span class="dl-code">}, [getAccessTokenRaw, isAuthenticated]);</span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code">}, [getAccessToken, isAuthenticated]);</span></div></div>
-        </div>
-        <div class="repair">
-          <div class="repair-head">Block #7 — repaired</div>
-          <div class="repair-reason">PortalLink is no longer re-exported from the package root; it is exported from the components entry point, so the import path is updated while keeping the same component and usage.</div>
-          <div class="diff"><div class="dl dl-del"><span class="dl-sign">-</span><span class="dl-code"><span class="tok-k">import</span> { PortalLink } <span class="tok-k">from</span> <span class="tok-s">&quot;@kinde-oss/kinde-auth-react&quot;</span>;</span></div>
-<div class="dl dl-add"><span class="dl-sign">+</span><span class="dl-code"><span class="tok-k">import</span> { PortalLink } <span class="tok-k">from</span> <span class="tok-s">&quot;@kinde-oss/kinde-auth-react/components&quot;</span>;</span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code"></span></div>
-<div class="dl "><span class="dl-sign"> </span><span class="dl-code">&lt;PortalLink&gt;Manage Billing&lt;/PortalLink&gt;</span></div></div>
-        </div>
-        </div>
-      </details>
+      </div>
+    </div>
   </section>
 
-  <section class="how">
-    <h2>How it decides</h2>
-    <ol>
-      <li>Every block of code is type checked twice in Docker: once against each package's newest version on the article's publish date, once against today's versions.</li>
-      <li>Only errors a reader would really hit count — an import the package does not export, a method it does not have, wrong arguments, JSX in a .ts file, an install of a package that is not on npm. Missing context is set aside, not blamed.</li>
-      <li>An error that appears only under today's versions is broken by an update; one present under both was wrong when published. The tool then moves one package at a time to find which update caused it.</li>
-      <li>Every repair is re-checked the same way, and anything that still fails — or needs invented code — is handed to a human.</li>
-    </ol>
-    <div class="note">It type checks code. It does not run it.</div>
+  <section class="sec" id="older">
+    <div class="wrap">
+      <div class="slabel"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>Older tutorials</span></div>
+      <h2 class="h"><span class="h-a">15 tutorials from 2021–2024,</span> <span class="h-b">by other writers, totals only</span></h2>
+      <p class="lede">Popular tutorials using packages that have had major releases since: <span class="mono">15</span> checked, <span class="mono accent">4</span> broken by updates. Their titles, links and code are not shown here.</p>
+      <div class="barwrap">
+              <div class="bar" role="img" aria-label="Older tutorials by verdict: 4 broken by updates, 1 article errors, 5 no break found, 5 could not check, of 15">
+                <span class="seg seg-broken" style="width:26.67%" title="broken by updates: 4"></span><span class="seg seg-err" style="width:6.67%" title="article error: 1"></span><span class="seg seg-ok" style="width:33.33%" title="no break found: 5"></span><span class="seg seg-cnc" style="width:33.33%" title="could not check: 5"></span>
+              </div>
+              <ul class="legend">
+                <li><i class="sw sw-broken"></i><span class="mono">4</span> broken by updates</li>
+                <li><i class="sw sw-err"></i><span class="mono">1</span> article errors</li>
+                <li><i class="sw sw-ok"></i><span class="mono">5</span> no break found</li>
+                <li><i class="sw sw-cnc"></i><span class="mono">5</span> could not check</li>
+              </ul>
+            </div>
+    </div>
+  </section>
+
+  <section class="sec sec-note">
+    <div class="wrap">
+      <div class="note"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 11 11 1" stroke="currentColor" stroke-width="1.6"/></svg><span>It type checks code. It does not run it.</span></div>
+    </div>
   </section>
 </main>
+
 <footer class="foot">
-  <div class="wrap">Generated 2026-12-20 · tutorial-fixer · DEV · npm · Docker · Fireworks</div>
+  <div class="wrap foot-row">
+    <div class="foot-links">
+      <a href="#results">Results</a>
+      <a href="#articles">Articles</a>
+      <a href="#how">How it decides</a>
+      
+    </div>
+    <div class="foot-meta mono">Generated 2026-12-20 · DEV · npm · Docker · Fireworks</div>
+  </div>
+  <div class="foot-name" aria-hidden="true">tutorial-fixer</div>
 </footer>
 <script src="site.js"></script>
 </body>

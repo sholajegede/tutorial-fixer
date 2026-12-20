@@ -73,6 +73,9 @@ test('only update breaks and real article errors are fixable, not missing contex
   assert.deepEqual(r.map((f) => f.index).sort(), [1, 3]);
   assert.match(r[0]!.errors[0]!, /UPDATE BREAK \(real-pkg 1\.0\.0 -> 2\.0\.0\)/);
   assert.match(r[1]!.errors[0]!, /ARTICLE ERROR \(type-error\)/);
+  // timing tells the model whether the error was there at publish time
+  assert.equal(r[0]!.timing, 'update-break');
+  assert.equal(r[1]!.timing, 'wrong-when-published');
 });
 
 test('an install of a nonexistent package is fixable with the suggestion note', () => {
@@ -82,6 +85,7 @@ test('an install of a nonexistent package is fixable with the suggestion note', 
   assert.equal(r.length, 1);
   assert.equal(r[0]!.index, 0); // the bash block that names the package
   assert.match(r[0]!.note!, /exists on npm/);
+  assert.equal(r[0]!.timing, 'wrong-when-published');
 });
 
 test('a mislabelled file block is fixable', () => {

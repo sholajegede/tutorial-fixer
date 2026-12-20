@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runFixes, type FixableBlock, type FixModel, type FixVerifier, type RepairAttemptModel } from '../src/fix';
+import { runFixes, buildRepairMessages, type FixableBlock, type FixModel, type FixVerifier, type RepairAttemptModel } from '../src/fix';
 
 const MD = [
   'Intro.',
@@ -151,4 +151,14 @@ test('a fix that picks a deprecated name when a non-deprecated one is at least a
   assert.equal(outcomes[0]!.after, 'const { getAccessToken } = useKindeAuth();');
   assert.match(calls[1]!, /deprecated/);
   assert.equal(seen.length, 1);
+});
+
+test('the repair prompt tells the model whether the error was there at publish time', () => {
+  const base = fixable(0, 'const a = 1;');
+  const published = buildRepairMessages({ ...base, timing: 'wrong-when-published' })[1]!.content;
+  assert.match(published, /present with the publish-date versions too/);
+  assert.match(published, /do not say the package changed, removed or no longer exports it/);
+  const broke = buildRepairMessages({ ...base, timing: 'update-break' })[1]!.content;
+  assert.match(broke, /appears only with today's package versions/);
+  assert.ok(!broke.includes('publish-date versions too'));
 });

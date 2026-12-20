@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildSiteModel, renderSite, lineDiff, htmlEscape } from '../src/site';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { buildSite, buildSiteModel, renderSite, lineDiff, htmlEscape, repairSummary } from '../src/site';
 import type { CheckReport } from '../src/check';
 
 function makeReport(slug: string, over: Partial<CheckReport>): CheckReport {
@@ -134,10 +135,12 @@ test('all article content is escaped before reaching the page', () => {
     assert.ok(html.includes('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;'));
     assert.ok(html.includes('&lt;b&gt;Evil&lt;/b&gt;'));
     assert.ok(html.includes('&lt;script&gt;bad()&lt;/script&gt;'));
-    assert.ok(html.includes('&lt;b&gt;safely&lt;/b&gt;'));
+    assert.ok(html.includes('Broken by an update: Module has no exported member &lt;b&gt;Evil&lt;/b&gt;.'));
     assert.ok(!html.includes('alert("x")<'));
     assert.ok(!/<script>alert/.test(html));
     assert.ok(!html.includes('<b>Evil</b>'));
+    // the model's own reason is not rendered on the page
+    assert.ok(!html.includes('uses the current API'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -171,4 +174,109 @@ test('lineDiff marks removed, added and shared lines', () => {
 
 test('htmlEscape covers the dangerous characters', () => {
   assert.equal(htmlEscape(`<a href="x" class='y'>&</a>`), '&lt;a href=&quot;x&quot; class=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
+});
+
+function fixtureTwo(): string {
+  const dir = mkdtempSync(join(tmpdir(), 'tf-site2-'));
+  const reports = join(dir, 'reports');
+  const fixed = join(dir, 'fixed');
+  mkdirSync(reports);
+  mkdirSync(fixed);
+  writeFileSync(join(reports, 'summary.json'), JSON.stringify({
+    totals: { selected: 2 },
+    articles: [
+      { slug: 'mine-one', verdict: 'article-error', coverage: '2/2' },
+      { slug: 'mine-three', verdict: 'article-error', coverage: '3/3' },
+    ],
+  }));
+  writeFileSync(join(reports, 'summary-older-tutorials.json'), JSON.stringify({
+    totals: { selected: 2 },
+    articles: [
+      { slug: 'other-a', verdict: 'broken-by-updates', coverage: '5/5' },
+      { slug: 'other-b', verdict: 'no-break-found', coverage: '1/1' },
+    ],
+  }));
+  writeFileSync(join(reports, 'mine-one.json'), JSON.stringify(makeReport('mine-one', {
+    verdict: 'article-error',
+    articleErrors: [{ kind: 'type-error', block: 0, detail: 'snippet-1.ts:1 TS2305: Module \'"pkg"\' has no exported member \'OldName\'.' }],
+  })));
+  writeFileSync(join(reports, 'mine-three.json'), JSON.stringify(makeReport('mine-three', {
+    verdict: 'article-error',
+    articleErrors: [{ kind: 'type-error', block: 0, detail: 'snippet-1.ts:1 TS2305: Module \'"pkg"\' has no exported member \'A\'.' }],
+  })));
+  writeFileSync(join(fixed, 'mine-one.json'), JSON.stringify({
+    slug: 'mine-one', fixed: 1, needsHuman: 0,
+    blocks: [{ index: 0, status: 'fixed', before: 'import { OldName } from "pkg";', after: 'import { NewName } from "pkg";', reason: 'model reason' }],
+  }));
+  writeFileSync(join(fixed, 'mine-three.json'), JSON.stringify({
+    slug: 'mine-three', fixed: 3, needsHuman: 0,
+    blocks: [
+      { index: 0, status: 'fixed', before: 'import { A } from "pkg";', after: 'import { B } from "pkg";', reason: 'r1' },
+      { index: 1, status: 'fixed', before: 'const x = 1;', after: 'const x = 2;', reason: 'r2' },
+      { index: 2, status: 'fixed', before: 'const y = 1;', after: 'const y = 2;', reason: 'r3' },
+    ],
+  }));
+  writeFileSync(join(fixed, 'other-tutorial.json'), JSON.stringify({
+    slug: 'other-a', fixed: 2, needsHuman: 1,
+    blocks: [{ index: 0, status: 'fixed', before: 'OTHERSECRET();', after: 'OTHERFIXED();', reason: 'other' }],
+  }));
+  return dir;
+}
+
+test('articles with repairs come first, most repairs at the top', () => {
+  const dir = fixtureTwo();
+  try {
+    const model = buildSiteModel({ reportsDir: join(dir, 'reports'), fixedDir: join(dir, 'fixed') });
+    assert.deepEqual(model.articles.map((a) => a.slug), ['mine-three', 'mine-one']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a repair summary is built from the saved error and diff, never from the model reason', () => {
+  const dir = fixtureTwo();
+  try {
+    const model = buildSiteModel({ reportsDir: join(dir, 'reports'), fixedDir: join(dir, 'fixed') });
+    const three = model.articles[0]!;
+    const one = model.articles[1]!;
+    assert.ok(one.repairs[0]!.summary.includes('Wrong when published'));
+    assert.ok(one.repairs[0]!.summary.includes("has no exported member 'OldName'"));
+    assert.ok(one.repairs[0]!.summary.includes('changes OldName to NewName'));
+    assert.ok(!one.repairs[0]!.summary.includes('model reason'));
+    assert.ok(!three.repairs.some((r) => r.summary.includes('r1')));
+    // "broken by an update" wording appears only for broken-by-updates articles
+    assert.ok(!one.repairs[0]!.summary.includes('Broken by an update'));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('fresh copy: site builds from examples/ when reports/ is missing, without touching examples/', () => {
+  const dir = fixtureTwo();
+  try {
+    const examplesDir = join(dir, 'examples');
+    const out1 = join(dir, 'site1');
+    const first = buildSite({ reportsDir: join(dir, 'reports'), fixedDir: join(dir, 'fixed'), outDir: out1, examplesDir });
+    assert.equal(first.fromExamples, false);
+    assert.ok(existsSync(join(examplesDir, 'summary.json')));
+    assert.ok(existsSync(join(examplesDir, 'reports', 'mine-three.json')));
+    const summary = JSON.parse(readFileSync(join(examplesDir, 'summary.json'), 'utf8'));
+    assert.equal(summary.my.stats.scanned, 2);
+    assert.equal(summary.my.verdicts.articleError, 2);
+    assert.equal(summary.older.checked, 2);
+    assert.equal(summary.older.broken, 1);
+    assert.ok(!JSON.stringify(summary).includes('other-a'), 'older tutorials are totals only');
+
+    const snapshot = () => readdirSync(join(examplesDir, 'reports')).map((f) => f + ':' + readFileSync(join(examplesDir, 'reports', f), 'utf8')).join('|');
+    const before = snapshot();
+    const out2 = join(dir, 'site2');
+    const second = buildSite({ reportsDir: join(dir, 'no-reports'), fixedDir: join(dir, 'no-fixed'), outDir: out2, examplesDir });
+    assert.equal(second.fromExamples, true);
+    assert.deepEqual(second.model.stats, first.model.stats);
+    assert.deepEqual(second.model.breakdown, first.model.breakdown);
+    assert.equal(readFileSync(join(out1, 'index.html'), 'utf8'), readFileSync(join(out2, 'index.html'), 'utf8'));
+    assert.equal(snapshot(), before, 'examples/ must not be modified when building from it');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

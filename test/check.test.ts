@@ -51,6 +51,16 @@ test('an import of a package that is not on npm is missing context, not an artic
   const prev = process.cwd();
   const dir = mkdtempSync(join(tmpdir(), 'tf-check-'));
   process.chdir(dir);
+  // No network in tests: the registry answers 404 for the ghost package, and
+  // any other URL fails loudly.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: string | URL | Request) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    if (url.startsWith('https://registry.npmjs.org/') && decodeURIComponent(url).endsWith('/@utils/email-validator')) {
+      return new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: { 'content-type': 'application/json' } });
+    }
+    throw new Error(`unexpected network request in test: ${url}`);
+  }) as typeof fetch;
   try {
     const report = await runCheck('https://dev.to/someone/ghost-import', {
       article: {
@@ -67,6 +77,7 @@ test('an import of a package that is not on npm is missing context, not an artic
     assert.match(report.missingContext[0]!.detail, /@utils\/email-validator/);
     assert.equal(report.verdict, 'could-not-check');
   } finally {
+    globalThis.fetch = realFetch;
     process.chdir(prev);
     rmSync(dir, { recursive: true, force: true });
   }

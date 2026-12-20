@@ -12,6 +12,9 @@
     "check": "tsx src/cli.ts"
   },
   "devDependencies": {
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
     "@types/node": "^24.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"

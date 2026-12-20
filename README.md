@@ -51,7 +51,7 @@ Article: <https://dev.to/sholajegede/add-billing-to-your-saas-in-under-10-minute
 +}, [getAccessToken, isAuthenticated]);
 ```
 
-**3. `PortalLink` import** — no longer exported from the package root; it lives under the `/components` subpath:
+**3. `PortalLink` import** — the package root doesn't export `PortalLink` (our check finds the same error with the publish-date version too, so this was wrong when published); it is exported from the `/components` subpath:
 
 ```diff
 -import { PortalLink } from "@kinde-oss/kinde-auth-react";
@@ -84,7 +84,7 @@ All numbers below are computed from the saved JSON (the tool writes them to `rep
 
 ```bash
 npm install
-npm test        # 143 unit tests, no Docker needed
+npm test        # 147 unit tests, no Docker needed
 npm run typecheck
 ```
 
@@ -124,14 +124,14 @@ article                                      date       verdict          coverag
 how-to-add-free-trials-to-your-saas-witho…  2026-05-14 article-error    6/6                       87
 i-wanted-to-learn-faster-so-i-built-a-voi…  2025-07-31 broken           4/4      lottie-react   165.6
 ...
-Totals: 49/49 checked · {"could-not-check":28,"no-break-found":16,"article-error":4,"broken-by-updates":1}
+Totals: 49/49 checked · {"could-not-check":28,"no-break-found":14,"article-error":6,"broken-by-updates":1}
 ```
 
 `npx tsx src/cli.ts batch --urls <file>` does the same for a list of URLs (one per line) and writes `reports/summary-<file>.json`. The 15 older tutorials were run this way: `.work/older-tutorials.txt` → `reports/summary-older-tutorials.json`.
 
 ### `npx tsx src/cli.ts fix <dev.to article URL>`
 
-Reuses the saved report when it came from the current pipeline (otherwise runs `check` first). For each block with an update break or a real article error it sends the block, the exact errors, both package versions and the relevant type declarations from the installed NOW package to the model. When a method or export is missing, the model also gets the package's real names, closest first, with any `@deprecated` notes — and a repair that picks a deprecated name when a non-deprecated name is at least as close is rejected. The model returns the corrected block and a one-sentence reason; the fix is rejected if it adds `@ts-ignore` / `@ts-expect-error` / `@ts-nocheck`, a new `any`, a cast that hides the error, or deletes code without replacing it. Accepted only if a Docker re-check against NOW shows the errors gone and no new ones anywhere in the article; up to 3 attempts, then the block is marked "needs a human" and left alone.
+Reuses the saved report when it came from the current pipeline (otherwise runs `check` first). For each block with an update break or a real article error it sends the block, the exact errors, both package versions and the relevant type declarations from the installed NOW package to the model. When a method or export is missing, the model also gets the package's real names, closest first, with any `@deprecated` notes — and a repair that picks a deprecated name when a non-deprecated name is at least as close is rejected. The prompt also says whether each error was there at publish time or appears only with today's versions. The model returns the corrected block and a one-sentence reason; the fix is rejected if it adds `@ts-ignore` / `@ts-expect-error` / `@ts-nocheck`, a new `any`, a cast that hides the error, or deletes code without replacing it. Accepted only if a Docker re-check against NOW shows the errors gone and no new ones anywhere in the article; up to 3 attempts, then the block is marked "needs a human" and left alone.
 
 ```
 Model answering: deepseek-v4p1-flash-1214-ultrafast
@@ -142,12 +142,9 @@ Found: 3 blocks with problems
 Fixed: 3 (type checks with current versions)
 Needs a human: 0
 
-✔ block #1 — fixed (1 attempt, 88.2s)
-    The package name was truncated; the correct npm package is @kinde-oss/kinde-auth-react.
-✔ block #5 — fixed (1 attempt, 90.0s)
-    The Kinde context exposes getAccessToken rather than getAccessTokenRaw, so the destructured name and effect dependency were updated to match.
-✔ block #7 — fixed (1 attempt, 102.8s)
-    PortalLink is no longer re-exported from the package root; it now lives in the components entry point.
+✔ block #1 — fixed (1 attempt, 80.9s)
+✔ block #5 — fixed (1 attempt, 90.9s)
+✔ block #7 — fixed (1 attempt, 120.1s)
 ```
 
 Writes `fixed/<slug>.md` (the full article with only the fixed blocks changed) and `fixed/<slug>.json`.
@@ -158,10 +155,10 @@ Builds the static results page from the saved JSON into `site/index.html` (plus 
 
 ```
 site: /…/tutorial-fixer/site/index.html
-numbers: scanned 49, tested 21, problems 11, older checked 15, older broken 4, repaired 7, left for human 2
+numbers: scanned 49, tested 21, problems 7, older checked 15, older broken 4, repaired 7, left for human 2
 ```
 
-Open `site/index.html` in a browser.
+Open `site/index.html` in a browser. When `reports/` exists it also refreshes `examples/` (the saved reports and fixes for my articles with problems, plus `examples/summary.json` with the totals and verdict counts). On a fresh clone `reports/` and `fixed/` are not committed — `site` then builds the same page and the same numbers from `examples/` alone, without touching it.
 
 ## Reproducing the billing result
 

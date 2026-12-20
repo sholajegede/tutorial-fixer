@@ -30,9 +30,9 @@ try {
     const fixReport = await runFix(arg);
     printFixSummary(fixReport);
   } else if (command === 'site') {
-    const { siteDir, model } = buildSite();
+    const { siteDir, model, fromExamples } = buildSite();
     const s = model.stats;
-    console.log(`site: ${siteDir}/index.html`);
+    console.log(`site: ${siteDir}/index.html${fromExamples ? ' (built from examples/)' : ''}`);
     console.log(
       `numbers: scanned ${s.myScanned}, tested ${s.myTested}, problems ${s.myWithProblems}, older checked ${s.olderChecked}, older broken ${s.olderBroken}, repaired ${s.blocksRepaired}, left for human ${s.blocksLeftHuman}`,
     );
